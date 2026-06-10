@@ -1,0 +1,781 @@
+{
+  "version": "1.0.0",
+  "gitCommitHash": "bdc5e7f94369a382276f382ae1186efc8270cd4d",
+  "generatedAt": "2026-05-09T15:57:22.196Z",
+  "files": {
+    "README.md": {
+      "filePath": "README.md",
+      "contentHash": "e9b8c1aca8d57621889e638d68cda15d18c02d240d5c59ceb24047f8ac3dc083",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 577,
+      "hasStructuralAnalysis": true
+    },
+    "android/app/build.gradle": {
+      "filePath": "android/app/build.gradle",
+      "contentHash": "dd2869f9caade10762a75ccfd74d9169e056fc5fae6fe29f0157fcea6c22bd05",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 44,
+      "hasStructuralAnalysis": false
+    },
+    "android/app/src/main/AndroidManifest.xml": {
+      "filePath": "android/app/src/main/AndroidManifest.xml",
+      "contentHash": "ae3f941687bf250194d00b60d2d04b77358cb251f0fecafd535d580d893f5efa",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 62,
+      "hasStructuralAnalysis": false
+    },
+    "android/app/src/main/kotlin/com/allysong/app/MainActivity.kt": {
+      "filePath": "android/app/src/main/kotlin/com/allysong/app/MainActivity.kt",
+      "contentHash": "c2d4a00e7adc2503f39e9849d2e0a8685ec4bb3a19737abf1dd953cdde98e1ec",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 9,
+      "hasStructuralAnalysis": false
+    },
+    "android/app/src/main/res/drawable/launch_background.xml": {
+      "filePath": "android/app/src/main/res/drawable/launch_background.xml",
+      "contentHash": "32fd394240a788b16aebb6f7bf5bd5d2b3f33fed5880690b2cf4f38bfa7b5fa1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 5,
+      "hasStructuralAnalysis": false
+    },
+    "android/app/src/main/res/values/styles.xml": {
+      "filePath": "android/app/src/main/res/values/styles.xml",
+      "contentHash": "e380726c52b3b0b722979fd1b45a6e9d392c736ad135f91d5f17d013f1623653",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 13,
+      "hasStructuralAnalysis": false
+    },
+    "android/build.gradle": {
+      "filePath": "android/build.gradle",
+      "contentHash": "f679c27b817f7b38730c0082a455d96fdbfd9885c7ab5689436f1363f97b9cf9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 36,
+      "hasStructuralAnalysis": false
+    },
+    "android/gradle/wrapper/gradle-wrapper.properties": {
+      "filePath": "android/gradle/wrapper/gradle-wrapper.properties",
+      "contentHash": "08777a83c1c5e6b10f2b42e5773142bea69359dc1a1d7b72f7f29f44599f1b66",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 6,
+      "hasStructuralAnalysis": false
+    },
+    "android/settings.gradle": {
+      "filePath": "android/settings.gradle",
+      "contentHash": "d477b869c688dc63c619e4cfcf094679e709b0ddebabb262c4594604772dcce6",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 12,
+      "hasStructuralAnalysis": false
+    },
+    "androidApp/build.gradle.kts": {
+      "filePath": "androidApp/build.gradle.kts",
+      "contentHash": "5eac49968df831b0d2f500f732c0094041b15050c9eaa784694919c6e39dde56",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 88,
+      "hasStructuralAnalysis": false
+    },
+    "androidApp/src/main/AndroidManifest.xml": {
+      "filePath": "androidApp/src/main/AndroidManifest.xml",
+      "contentHash": "78b285767fa4825a7bac1e6f1807d2b147f805d76678f881233f15c16f98f254",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 106,
+      "hasStructuralAnalysis": false
+    },
+    "androidApp/src/main/java/com/allysong/AllySongApplication.kt": {
+      "filePath": "androidApp/src/main/java/com/allysong/AllySongApplication.kt",
+      "contentHash": "7423cbdc1cf576a7da4422a612b3df9139f571f96137d100398cc0fde3268f6e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 107,
+      "hasStructuralAnalysis": false
+    },
+    "androidApp/src/main/java/com/allysong/AllySongService.kt": {
+      "filePath": "androidApp/src/main/java/com/allysong/AllySongService.kt",
+      "contentHash": "5111b091aacd6777a1aee6e61b66cc8b34253d8667bf7632ac82bb24731552c2",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 222,
+      "hasStructuralAnalysis": false
+    },
+    "androidApp/src/main/java/com/allysong/BootReceiver.kt": {
+      "filePath": "androidApp/src/main/java/com/allysong/BootReceiver.kt",
+      "contentHash": "f24f619d81ae1542ed54ee72121ed14f1d8b7425a1950f830d84fff696581bab",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 33,
+      "hasStructuralAnalysis": false
+    },
+    "androidApp/src/main/java/com/allysong/DisasterOverlayManager.kt": {
+      "filePath": "androidApp/src/main/java/com/allysong/DisasterOverlayManager.kt",
+      "contentHash": "da8579a066ea0c86f14a69911ac7641f98df8e7413d4ef7f1015bac578558073",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 337,
+      "hasStructuralAnalysis": false
+    },
+    "androidApp/src/main/java/com/allysong/MainActivity.kt": {
+      "filePath": "androidApp/src/main/java/com/allysong/MainActivity.kt",
+      "contentHash": "72ebd3e5fa068c2e1f9f9660c369e1134ba5502387063c973651f0f22720a5d5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 162,
+      "hasStructuralAnalysis": false
+    },
+    "androidApp/src/main/res/values/themes.xml": {
+      "filePath": "androidApp/src/main/res/values/themes.xml",
+      "contentHash": "b84b2e2f680a82af1daf65685325da416f18ba229719c8a7dc87904e6970e7ae",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 12,
+      "hasStructuralAnalysis": false
+    },
+    "androidApp/src/main/res/xml/backup_rules.xml": {
+      "filePath": "androidApp/src/main/res/xml/backup_rules.xml",
+      "contentHash": "79d2a46d3052d5e361ec74d9b3d63dce76e929482d95e07d88ce3d4fa32b5eb7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 7,
+      "hasStructuralAnalysis": false
+    },
+    "androidApp/src/main/res/xml/data_extraction_rules.xml": {
+      "filePath": "androidApp/src/main/res/xml/data_extraction_rules.xml",
+      "contentHash": "aca7bb9eaeabce5c0db56737d496e02102dab96ba7df3a3381438c2d63ef5900",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 12,
+      "hasStructuralAnalysis": false
+    },
+    "assets/models/README.txt": {
+      "filePath": "assets/models/README.txt",
+      "contentHash": "ce97db5488abd0c991ff61394e3a520df45e1d2204d3bc859268acfee3aa1d12",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4,
+      "hasStructuralAnalysis": false
+    },
+    "build.gradle.kts": {
+      "filePath": "build.gradle.kts",
+      "contentHash": "9d8821b5fb81e13caa2cad6b376dbf7f7333210efd31c11c90b935c8b247af05",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 16,
+      "hasStructuralAnalysis": false
+    },
+    "gradle.properties": {
+      "filePath": "gradle.properties",
+      "contentHash": "345fcc385b049b117a32b83942a25f5523ba691e1030008551ab304a38da09ab",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 21,
+      "hasStructuralAnalysis": false
+    },
+    "gradle/wrapper/gradle-wrapper.properties": {
+      "filePath": "gradle/wrapper/gradle-wrapper.properties",
+      "contentHash": "71d04b0cbc600a65ca7f52f9081803e37d3f30d4632d29888cdadb26a18f827f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 6,
+      "hasStructuralAnalysis": false
+    },
+    "gradlew": {
+      "filePath": "gradlew",
+      "contentHash": "14637803433d61e666a1ed03ed8417c45fb9f93062f2ff36db47451f26d2ebcb",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 140,
+      "hasStructuralAnalysis": false
+    },
+    "gradlew.bat": {
+      "filePath": "gradlew.bat",
+      "contentHash": "327f1ce5cfffab02fe4d2bf6a4d370ed4e3eea7634ecb3631f877f9540171556",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 92,
+      "hasStructuralAnalysis": false
+    },
+    "lib/main.dart": {
+      "filePath": "lib/main.dart",
+      "contentHash": "88640f9db114a4e465122d69f966917b9541d70295180164681d93a7199d547f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 95,
+      "hasStructuralAnalysis": false
+    },
+    "lib/models/chat_message.dart": {
+      "filePath": "lib/models/chat_message.dart",
+      "contentHash": "5670379db3edb6ec2b4d53f6c4fabb390b54b4ca4cd7877e6a29af8c6791f19e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 37,
+      "hasStructuralAnalysis": false
+    },
+    "lib/models/sos_payload.dart": {
+      "filePath": "lib/models/sos_payload.dart",
+      "contentHash": "a3cd434c2a3ef45237b702046b0d0de8f251c86867b99e644929f08718226ee1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 53,
+      "hasStructuralAnalysis": false
+    },
+    "lib/screens/chat_screen.dart": {
+      "filePath": "lib/screens/chat_screen.dart",
+      "contentHash": "02a3f1fc082338bc1bce3d7e20495088f6d3c545f4de2de6358b7fb3f102cd82",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 234,
+      "hasStructuralAnalysis": false
+    },
+    "lib/screens/hitl_screen.dart": {
+      "filePath": "lib/screens/hitl_screen.dart",
+      "contentHash": "21842b746fe7711aca5366aee68f530aad5d75e3f7102e8a6c1e2443c66d6578",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 321,
+      "hasStructuralAnalysis": false
+    },
+    "lib/screens/home_screen.dart": {
+      "filePath": "lib/screens/home_screen.dart",
+      "contentHash": "e51e5b36aa31c10ba40a062e36b15914aff918db04e319f26222b8b1ba963c96",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 452,
+      "hasStructuralAnalysis": false
+    },
+    "lib/services/ai_classifier_service.dart": {
+      "filePath": "lib/services/ai_classifier_service.dart",
+      "contentHash": "ff47b5c43316ec9232f1402676b9f00a99dcfd199d8e5846bb410141b55f79c2",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 143,
+      "hasStructuralAnalysis": false
+    },
+    "lib/services/mesh_network_service.dart": {
+      "filePath": "lib/services/mesh_network_service.dart",
+      "contentHash": "2db6da97cfbf88cb88862e2fa617b782e403c8feb6ac7f6f572895ccaad7f9df",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 317,
+      "hasStructuralAnalysis": false
+    },
+    "lib/services/sensor_service.dart": {
+      "filePath": "lib/services/sensor_service.dart",
+      "contentHash": "adfc4e35502b173607b9d0ee535102fb25414d547725fc873e38e6e0eb68c27e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 197,
+      "hasStructuralAnalysis": false
+    },
+    "settings.gradle.kts": {
+      "filePath": "settings.gradle.kts",
+      "contentHash": "f2fa2732a8f90ba550d6a34df235409b7ec1e93217b8c601cebcc337a9eaeb1a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 31,
+      "hasStructuralAnalysis": false
+    },
+    "shared/build.gradle.kts": {
+      "filePath": "shared/build.gradle.kts",
+      "contentHash": "b5355e0241cdeecab7412e67afd875eb4b3306bbf381ae4fedaaa98f13a3c6f1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 107,
+      "hasStructuralAnalysis": false
+    },
+    "shared/src/androidMain/kotlin/com/allysong/di/AndroidServiceLocator.kt": {
+      "filePath": "shared/src/androidMain/kotlin/com/allysong/di/AndroidServiceLocator.kt",
+      "contentHash": "b8cbbfda495a824d746bdce4d3364068d0756688d973d548342b0f510f58f784",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 102,
+      "hasStructuralAnalysis": false
+    },
+    "shared/src/androidMain/kotlin/com/allysong/domain/ai/AndroidDisasterDetectionEngine.kt": {
+      "filePath": "shared/src/androidMain/kotlin/com/allysong/domain/ai/AndroidDisasterDetectionEngine.kt",
+      "contentHash": "d2de3a7f45a80bfbe643387316b5bcaabde216f2223b79180d6b370bf61b4a94",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 453,
+      "hasStructuralAnalysis": false
+    },
+    "shared/src/androidMain/kotlin/com/allysong/domain/ai/HeuristicTyphoonDetectionEngine.kt": {
+      "filePath": "shared/src/androidMain/kotlin/com/allysong/domain/ai/HeuristicTyphoonDetectionEngine.kt",
+      "contentHash": "41417247f657f1c6f2b44fb04cc50969ba9d4fa34589a806a9ae55af54aae8f7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 127,
+      "hasStructuralAnalysis": false
+    },
+    "shared/src/androidMain/kotlin/com/allysong/domain/crypto/AesGcmPayloadEncryptor.kt": {
+      "filePath": "shared/src/androidMain/kotlin/com/allysong/domain/crypto/AesGcmPayloadEncryptor.kt",
+      "contentHash": "ffc95f836bc4de89e89e6f37f303124510e7afcffa97dd4270cfe1f16d21cae2",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 78,
+      "hasStructuralAnalysis": false
+    },
+    "shared/src/androidMain/kotlin/com/allysong/domain/mesh/AndroidMeshController.kt": {
+      "filePath": "shared/src/androidMain/kotlin/com/allysong/domain/mesh/AndroidMeshController.kt",
+      "contentHash": "d3b02cb9c024530bc149ab963797753bf660a53032adc20dc8287ddad6fb8c71",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 658,
+      "hasStructuralAnalysis": false
+    },
+    "shared/src/androidMain/kotlin/com/allysong/domain/sensor/AndroidBarometerController.kt": {
+      "filePath": "shared/src/androidMain/kotlin/com/allysong/domain/sensor/AndroidBarometerController.kt",
+      "contentHash": "b82e2e173806126eb2e1631e84467aba32f4d3e88ffca15c7cc1a92f73bfb103",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 90,
+      "hasStructuralAnalysis": false
+    },
+    "shared/src/androidMain/kotlin/com/allysong/domain/sensor/AndroidLocationController.kt": {
+      "filePath": "shared/src/androidMain/kotlin/com/allysong/domain/sensor/AndroidLocationController.kt",
+      "contentHash": "26d19c078726f5c4da83b4e435092fe88234252a09a2e53d7043b684310f7e41",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 78,
+      "hasStructuralAnalysis": false
+    },
+    "shared/src/androidMain/kotlin/com/allysong/domain/sensor/AndroidSensorController.kt": {
+      "filePath": "shared/src/androidMain/kotlin/com/allysong/domain/sensor/AndroidSensorController.kt",
+      "contentHash": "c734f12099a499eb66117653d62afcb26b698a101a1825c3e15214e29ebc0ae4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 116,
+      "hasStructuralAnalysis": false
+    },
+    "shared/src/androidMain/kotlin/com/allysong/persistence/AllySongPreferences.kt": {
+      "filePath": "shared/src/androidMain/kotlin/com/allysong/persistence/AllySongPreferences.kt",
+      "contentHash": "c23ebc084bd759238b486f408eee318eca2c840af8440a690db04b5beb7b4fb6",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 69,
+      "hasStructuralAnalysis": false
+    },
+    "shared/src/androidMain/kotlin/com/allysong/ui/components/PlatformImage.kt": {
+      "filePath": "shared/src/androidMain/kotlin/com/allysong/ui/components/PlatformImage.kt",
+      "contentHash": "dcb2c80db152a9f00b6a496c6e1ffd636c944affbf307942c1c72943b4c4b568",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 116,
+      "hasStructuralAnalysis": false
+    },
+    "shared/src/commonMain/kotlin/com/allysong/domain/ai/DisasterDetectionEngine.kt": {
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/ai/DisasterDetectionEngine.kt",
+      "contentHash": "e401dde7402a1af95b7d534a228c9b7ed2eb73c4926533467fe345fc668ea17b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 55,
+      "hasStructuralAnalysis": false
+    },
+    "shared/src/commonMain/kotlin/com/allysong/domain/ai/TyphoonDetectionEngine.kt": {
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/ai/TyphoonDetectionEngine.kt",
+      "contentHash": "667b2331d13f91485903a3e7a13bbff334230e25c4f583df1f2f9cee8f0cbd46",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 52,
+      "hasStructuralAnalysis": false
+    },
+    "shared/src/commonMain/kotlin/com/allysong/domain/crypto/PayloadEncryptor.kt": {
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/crypto/PayloadEncryptor.kt",
+      "contentHash": "febfdba654cca5f4e56a2237e2d725497ef466b37f8e65b618991a04c531707b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 36,
+      "hasStructuralAnalysis": false
+    },
+    "shared/src/commonMain/kotlin/com/allysong/domain/mesh/MeshNetworkController.kt": {
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/mesh/MeshNetworkController.kt",
+      "contentHash": "93ee0417114bb08e5af75cc77634055d1954175ccd44537a3509dbc825d9d694",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 106,
+      "hasStructuralAnalysis": false
+    },
+    "shared/src/commonMain/kotlin/com/allysong/domain/model/AccelerometerReading.kt": {
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/model/AccelerometerReading.kt",
+      "contentHash": "507b89d37b218983a2ad41e61a126d4656bab47c06e9e39667ac5b6feaea4501",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 36,
+      "hasStructuralAnalysis": false
+    },
+    "shared/src/commonMain/kotlin/com/allysong/domain/model/BarometerReading.kt": {
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/model/BarometerReading.kt",
+      "contentHash": "0d96e30b8805aa2be4eb2e0cd1d63c622aef85860cc8ec8217f5b27d838470a9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 24,
+      "hasStructuralAnalysis": false
+    },
+    "shared/src/commonMain/kotlin/com/allysong/domain/model/DisasterEvent.kt": {
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/model/DisasterEvent.kt",
+      "contentHash": "62692ea9df53070a157d615106b8da931783cec6d0d53f5e4b66e0ad2e6c2003",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 53,
+      "hasStructuralAnalysis": false
+    },
+    "shared/src/commonMain/kotlin/com/allysong/domain/model/LocationReading.kt": {
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/model/LocationReading.kt",
+      "contentHash": "b05040e824c8862db7dbb72ed28991098484300a6ebe28c25a41e4aa8a605e34",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 17,
+      "hasStructuralAnalysis": false
+    },
+    "shared/src/commonMain/kotlin/com/allysong/domain/model/MeshMessage.kt": {
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/model/MeshMessage.kt",
+      "contentHash": "816e36e1b31535aeac63e8cfa44b7ee04e5ec60589c566f353a14f54bc0173f7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 50,
+      "hasStructuralAnalysis": false
+    },
+    "shared/src/commonMain/kotlin/com/allysong/domain/model/NotificationEvent.kt": {
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/model/NotificationEvent.kt",
+      "contentHash": "ef9b9b2bfdcabcd02263bfb827e7ff996fab58dc6079e0febeb4996269559304",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 36,
+      "hasStructuralAnalysis": false
+    },
+    "shared/src/commonMain/kotlin/com/allysong/domain/model/PeerDevice.kt": {
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/model/PeerDevice.kt",
+      "contentHash": "41d4f53a09773e4fa8f8af10afa2e02240ae6c258494921c50095904e8d57697",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 38,
+      "hasStructuralAnalysis": false
+    },
+    "shared/src/commonMain/kotlin/com/allysong/domain/sensor/BarometerController.kt": {
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/sensor/BarometerController.kt",
+      "contentHash": "91f6bfdb0d8a474e0c30bbf53565a0e0ac00b3675f754b8e1adad63f285349ee",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 54,
+      "hasStructuralAnalysis": false
+    },
+    "shared/src/commonMain/kotlin/com/allysong/domain/sensor/LocationController.kt": {
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/sensor/LocationController.kt",
+      "contentHash": "3f168320682387f537389e01a46889d7a660c97492b35ea5f5cb6b5e82d04e20",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 19,
+      "hasStructuralAnalysis": false
+    },
+    "shared/src/commonMain/kotlin/com/allysong/domain/sensor/SensorController.kt": {
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/sensor/SensorController.kt",
+      "contentHash": "90f31a42f901a773da09e811d8094e55b5e76b689855599c13d28fb2c80584cf",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 55,
+      "hasStructuralAnalysis": false
+    },
+    "shared/src/commonMain/kotlin/com/allysong/ui/components/PlatformImage.kt": {
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/ui/components/PlatformImage.kt",
+      "contentHash": "44a066458f1a28253d7c3f7db9e46c1c48bee37655b625fb0ed75da307210452",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 33,
+      "hasStructuralAnalysis": false
+    },
+    "shared/src/commonMain/kotlin/com/allysong/ui/navigation/AppNavigation.kt": {
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/ui/navigation/AppNavigation.kt",
+      "contentHash": "1e4410669534f3ea51d2d1bc6cd03a14878870013aacf99f881ed6cee6474619",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 94,
+      "hasStructuralAnalysis": false
+    },
+    "shared/src/commonMain/kotlin/com/allysong/ui/screens/CommunicationModeScreen.kt": {
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/ui/screens/CommunicationModeScreen.kt",
+      "contentHash": "1aa3fe2d559a280fee86355d7fc9c7f6d739df3d29f475a80b534f86a7650241",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 603,
+      "hasStructuralAnalysis": false
+    },
+    "shared/src/commonMain/kotlin/com/allysong/ui/screens/HITLScreen.kt": {
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/ui/screens/HITLScreen.kt",
+      "contentHash": "19f6c7a0fa34054c86b12a2c376556a39a547a66be2f54b2b3eb6f673a34bcc1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 339,
+      "hasStructuralAnalysis": false
+    },
+    "shared/src/commonMain/kotlin/com/allysong/ui/screens/MainDashboardScreen.kt": {
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/ui/screens/MainDashboardScreen.kt",
+      "contentHash": "5f061f18c2012d57039b748b8f1dfcdb9e6461a15a1479092dac7974173c16e9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 515,
+      "hasStructuralAnalysis": false
+    },
+    "shared/src/commonMain/kotlin/com/allysong/ui/screens/ManualSOSScreen.kt": {
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/ui/screens/ManualSOSScreen.kt",
+      "contentHash": "60a8306e38efe6631d1a8b4439a63e2fbd2ec7474582936e891101d20e27ec3c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 306,
+      "hasStructuralAnalysis": false
+    },
+    "shared/src/commonMain/kotlin/com/allysong/ui/theme/AllySongTheme.kt": {
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/ui/theme/AllySongTheme.kt",
+      "contentHash": "d7bb5bfed66aa4909071592a81458834812fff94c28da4af569e0e1e987108ae",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 102,
+      "hasStructuralAnalysis": false
+    },
+    "shared/src/commonMain/kotlin/com/allysong/viewmodel/AllySongViewModel.kt": {
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/viewmodel/AllySongViewModel.kt",
+      "contentHash": "f2425c51231491da4294d0715535d9e92d96b5942efe410e8ad17fee0ba41fba",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 636,
+      "hasStructuralAnalysis": false
+    },
+    "train_seismic_model.py": {
+      "filePath": "train_seismic_model.py",
+      "contentHash": "25ee914f36df2143f08e756cc94f4d59a767363780037cdb4ce77a7294741af7",
+      "functions": [
+        {
+          "name": "random_gravity_vector",
+          "params": [],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "generate_background",
+          "params": [
+            "n"
+          ],
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "generate_p_wave",
+          "params": [
+            "n"
+          ],
+          "exported": true,
+          "lineCount": 33
+        },
+        {
+          "name": "generate_s_wave",
+          "params": [
+            "n"
+          ],
+          "exported": true,
+          "lineCount": 34
+        },
+        {
+          "name": "generate_human_activity",
+          "params": [
+            "n"
+          ],
+          "exported": true,
+          "lineCount": 267
+        },
+        {
+          "name": "build_model",
+          "params": [],
+          "exported": true,
+          "lineCount": 43
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 143
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "tensorflow",
+          "specifiers": [
+            "tf"
+          ]
+        },
+        {
+          "source": "tensorflow",
+          "specifiers": [
+            "keras"
+          ]
+        }
+      ],
+      "exports": [
+        "random_gravity_vector",
+        "generate_background",
+        "generate_p_wave",
+        "generate_s_wave",
+        "generate_human_activity",
+        "build_model",
+        "main"
+      ],
+      "totalLines": 659,
+      "hasStructuralAnalysis": true
+    }
+  }
+}

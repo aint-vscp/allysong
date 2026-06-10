@@ -1,0 +1,27 @@
+# .understandignore
+# --- From .gitignore ---
+# *.apk
+# *.aab
+# *.ap_
+# .gradle/
+# gradle-app.setting
+# !gradle/wrapper/gradle-wrapper.jar
+# !gradle/wrapper/gradle-wrapper.properties
+# local.properties
+# *.iml
+# *.swp
+# *.swo
+# *~
+# *.jks
+# *.keystore
+# .DS_Store
+# Thumbs.db
+# Desktop.ini
+# *.pyc
+# *.pyo
+# .env
+# shared/src/androidMain/assets/seismic_detector.tflite
+
+# --- Test patterns ---
+# *.test.*
+# *.spec.*

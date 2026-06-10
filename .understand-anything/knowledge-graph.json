@@ -1,0 +1,3242 @@
+{
+  "version": "1.0.0",
+  "project": {
+    "name": "AllySong",
+    "languages": [
+      "batch",
+      "dart",
+      "gradle",
+      "kotlin",
+      "markdown",
+      "properties",
+      "python",
+      "txt",
+      "unknown",
+      "xml"
+    ],
+    "frameworks": [
+      "Android",
+      "Gradle",
+      "Jetpack Compose",
+      "Kotlin Android",
+      "Kotlin Multiplatform",
+      "Nearby Connections",
+      "TensorFlow Lite"
+    ],
+    "description": "",
+    "analyzedAt": "2026-05-09T15:55:07.608Z",
+    "gitCommitHash": "bdc5e7f94369a382276f382ae1186efc8270cd4d"
+  },
+  "nodes": [
+    {
+      "id": "file:android/app/src/main/kotlin/com/allysong/app/MainActivity.kt",
+      "type": "file",
+      "name": "MainActivity.kt",
+      "filePath": "android/app/src/main/kotlin/com/allysong/app/MainActivity.kt",
+      "summary": "Trivial Flutter Android host Activity that extends FlutterActivity; no custom platform-channel code is required for the Flutter prototype.",
+      "tags": [
+        "entry-point",
+        "flutter",
+        "android-activity"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Flutter's standard Android embedding host; sensors and Nearby Connections are accessed via Flutter plugins."
+    },
+    {
+      "id": "file:android/gradle/wrapper/gradle-wrapper.properties",
+      "type": "file",
+      "name": "gradle-wrapper.properties",
+      "filePath": "android/gradle/wrapper/gradle-wrapper.properties",
+      "summary": "Gradle wrapper configuration for the Flutter prototype's Android subproject (distribution URL, checksum settings).",
+      "tags": [
+        "configuration",
+        "gradle",
+        "build-system"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:androidApp/src/main/java/com/allysong/AllySongApplication.kt",
+      "type": "file",
+      "name": "AllySongApplication.kt",
+      "filePath": "androidApp/src/main/java/com/allysong/AllySongApplication.kt",
+      "summary": "Custom Application class that builds the AndroidServiceLocator on startup, wires the shared ViewModel to the foreground service, and persists/restores monitoring toggles via SharedPreferences.",
+      "tags": [
+        "entry-point",
+        "dependency-injection",
+        "lifecycle",
+        "persistence"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:androidApp/src/main/java/com/allysong/AllySongApplication.kt:AllySongApplication",
+      "type": "class",
+      "name": "AllySongApplication",
+      "filePath": "androidApp/src/main/java/com/allysong/AllySongApplication.kt",
+      "lineRange": [
+        29,
+        106
+      ],
+      "summary": "Application subclass that owns the AndroidServiceLocator, bridges ViewModel ServiceCommands to AllySongService start/stop/notify calls, and observes UI state to persist toggle preferences.",
+      "tags": [
+        "application",
+        "service-bridge",
+        "state-persistence"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:androidApp/src/main/java/com/allysong/AllySongService.kt",
+      "type": "file",
+      "name": "AllySongService.kt",
+      "filePath": "androidApp/src/main/java/com/allysong/AllySongService.kt",
+      "summary": "Foreground Service that keeps disaster monitoring (sensors, mesh, AI) alive in the background and emits notification events for disaster alerts.",
+      "tags": [
+        "service",
+        "foreground-service",
+        "background-monitoring",
+        "notifications"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:androidApp/src/main/java/com/allysong/AllySongService.kt:AllySongService",
+      "type": "class",
+      "name": "AllySongService",
+      "filePath": "androidApp/src/main/java/com/allysong/AllySongService.kt",
+      "lineRange": [
+        40,
+        221
+      ],
+      "summary": "Android foreground Service hosting long-running monitoring; exposes static start/stop helpers and a SharedFlow of NotificationEvents consumed by the disaster alert pipeline.",
+      "tags": [
+        "foreground-service",
+        "android-service",
+        "notification-channel"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:androidApp/src/main/java/com/allysong/BootReceiver.kt",
+      "type": "file",
+      "name": "BootReceiver.kt",
+      "filePath": "androidApp/src/main/java/com/allysong/BootReceiver.kt",
+      "summary": "BroadcastReceiver that auto-restarts the AllySongService on device boot when monitoring was previously active, using AllySongPreferences as persistence.",
+      "tags": [
+        "broadcast-receiver",
+        "boot",
+        "auto-restart",
+        "persistence"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:androidApp/src/main/java/com/allysong/DisasterOverlayManager.kt",
+      "type": "file",
+      "name": "DisasterOverlayManager.kt",
+      "filePath": "androidApp/src/main/java/com/allysong/DisasterOverlayManager.kt",
+      "summary": "Manages the system-level floating disaster alert overlay window (TYPE_APPLICATION_OVERLAY) shown above other apps when a DisasterEvent is detected.",
+      "tags": [
+        "overlay",
+        "window-manager",
+        "alerting",
+        "ui"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:androidApp/src/main/java/com/allysong/DisasterOverlayManager.kt:DisasterOverlayManager",
+      "type": "class",
+      "name": "DisasterOverlayManager",
+      "filePath": "androidApp/src/main/java/com/allysong/DisasterOverlayManager.kt",
+      "lineRange": [
+        48,
+        336
+      ],
+      "summary": "Renders, animates and dismisses the disaster alert system overlay using WindowManager; binds the alert content to a DisasterEvent.",
+      "tags": [
+        "overlay",
+        "window-manager",
+        "animation"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:androidApp/src/main/java/com/allysong/MainActivity.kt",
+      "type": "file",
+      "name": "MainActivity.kt",
+      "filePath": "androidApp/src/main/java/com/allysong/MainActivity.kt",
+      "summary": "Single-Activity Compose entry point for the Kotlin app: requests BLE/location/notification/overlay permissions, retrieves the shared ViewModel, and hosts the Compose navigation graph.",
+      "tags": [
+        "entry-point",
+        "android-activity",
+        "compose",
+        "permissions"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:androidApp/src/main/java/com/allysong/MainActivity.kt:MainActivity",
+      "type": "class",
+      "name": "MainActivity",
+      "filePath": "androidApp/src/main/java/com/allysong/MainActivity.kt",
+      "lineRange": [
+        35,
+        161
+      ],
+      "summary": "ComponentActivity that wires permission launchers, tracks Activity visibility for notification routing, and dispatches notification-tap intents to the HITL_VALIDATION screen.",
+      "tags": [
+        "compose-activity",
+        "permissions",
+        "intent-handling"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:gradle/wrapper/gradle-wrapper.properties",
+      "type": "file",
+      "name": "gradle-wrapper.properties",
+      "filePath": "gradle/wrapper/gradle-wrapper.properties",
+      "summary": "Top-level Gradle wrapper configuration for the KMP build (distribution URL and validation settings).",
+      "tags": [
+        "configuration",
+        "gradle",
+        "build-system"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:gradlew",
+      "type": "file",
+      "name": "gradlew",
+      "filePath": "gradlew",
+      "summary": "POSIX shell launcher for the Gradle wrapper; resolves JAVA_HOME, classpath, and forwards arguments to org.gradle.wrapper.GradleWrapperMain.",
+      "tags": [
+        "build-system",
+        "gradle",
+        "launcher",
+        "shell-script"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:lib/main.dart",
+      "type": "file",
+      "name": "main.dart",
+      "filePath": "lib/main.dart",
+      "summary": "Flutter application entry point: configures providers (sensor, mesh, AI), sets up MaterialApp theming, and launches HomeScreen.",
+      "tags": [
+        "entry-point",
+        "flutter",
+        "providers",
+        "bootstrap"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:lib/main.dart:AllySongApp",
+      "type": "class",
+      "name": "AllySongApp",
+      "filePath": "lib/main.dart",
+      "lineRange": [
+        32,
+        94
+      ],
+      "summary": "Root Flutter widget that wires Provider-based services and theming for the prototype app.",
+      "tags": [
+        "flutter-widget",
+        "provider",
+        "root"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:lib/models/chat_message.dart",
+      "type": "file",
+      "name": "chat_message.dart",
+      "filePath": "lib/models/chat_message.dart",
+      "summary": "Plain data model representing a chat message exchanged across the mesh, including sender, body, timestamp, and delivery state.",
+      "tags": [
+        "data-model",
+        "chat",
+        "mesh"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:lib/models/sos_payload.dart",
+      "type": "file",
+      "name": "sos_payload.dart",
+      "filePath": "lib/models/sos_payload.dart",
+      "summary": "Serializable SOS payload model carrying disaster-event metadata, sender ID, location and timestamp transmitted over the offline mesh network.",
+      "tags": [
+        "data-model",
+        "sos",
+        "mesh",
+        "serialization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:lib/models/sos_payload.dart:SosPayload",
+      "type": "class",
+      "name": "SosPayload",
+      "filePath": "lib/models/sos_payload.dart",
+      "lineRange": [
+        5,
+        52
+      ],
+      "summary": "Immutable SOS payload value object with toJson/fromJson serialization for mesh transport.",
+      "tags": [
+        "data-model",
+        "serialization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:lib/screens/chat_screen.dart",
+      "type": "file",
+      "name": "chat_screen.dart",
+      "filePath": "lib/screens/chat_screen.dart",
+      "summary": "Flutter chat UI for the offline mesh: lists messages, input box, and renders message bubbles backed by MeshNetworkService.",
+      "tags": [
+        "ui",
+        "screen",
+        "chat",
+        "flutter-widget"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:lib/screens/chat_screen.dart:_ChatScreenState",
+      "type": "class",
+      "name": "_ChatScreenState",
+      "filePath": "lib/screens/chat_screen.dart",
+      "lineRange": [
+        23,
+        169
+      ],
+      "summary": "StatefulWidget state managing the chat list, scroll controller, send action and subscription to mesh-message updates.",
+      "tags": [
+        "flutter-state",
+        "chat",
+        "controller"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:lib/screens/hitl_screen.dart",
+      "type": "file",
+      "name": "hitl_screen.dart",
+      "filePath": "lib/screens/hitl_screen.dart",
+      "summary": "Human-In-The-Loop validation screen: presents an AI-detected disaster alert with countdown ring; user can confirm or dismiss before broadcast.",
+      "tags": [
+        "ui",
+        "screen",
+        "hitl",
+        "alerting"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:lib/screens/hitl_screen.dart:_HITLScreenState",
+      "type": "class",
+      "name": "_HITLScreenState",
+      "filePath": "lib/screens/hitl_screen.dart",
+      "lineRange": [
+        35,
+        278
+      ],
+      "summary": "State for the HITL screen handling the countdown animation, user accept/reject decisions, and downstream mesh broadcast on confirmation.",
+      "tags": [
+        "flutter-state",
+        "hitl",
+        "animation"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:lib/screens/home_screen.dart",
+      "type": "file",
+      "name": "home_screen.dart",
+      "filePath": "lib/screens/home_screen.dart",
+      "summary": "Main Flutter dashboard screen showing monitoring toggles, mesh peers, sensor telemetry, and recent disaster events.",
+      "tags": [
+        "ui",
+        "screen",
+        "dashboard",
+        "flutter-widget"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:lib/screens/home_screen.dart:_HomeScreenState",
+      "type": "class",
+      "name": "_HomeScreenState",
+      "filePath": "lib/screens/home_screen.dart",
+      "lineRange": [
+        26,
+        292
+      ],
+      "summary": "Stateful home screen wiring sensor/mesh/AI services to status cards, telemetry tiles and toggle buttons.",
+      "tags": [
+        "flutter-state",
+        "dashboard",
+        "controller"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:lib/services/ai_classifier_service.dart",
+      "type": "file",
+      "name": "ai_classifier_service.dart",
+      "filePath": "lib/services/ai_classifier_service.dart",
+      "summary": "On-device AI classifier service (Provider/ChangeNotifier) running a TFLite seismic model on accelerometer windows to detect earthquakes.",
+      "tags": [
+        "service",
+        "ai",
+        "tflite",
+        "earthquake-detection"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:lib/services/ai_classifier_service.dart:AiClassifierService",
+      "type": "class",
+      "name": "AiClassifierService",
+      "filePath": "lib/services/ai_classifier_service.dart",
+      "lineRange": [
+        45,
+        142
+      ],
+      "summary": "ChangeNotifier service that loads the TFLite model, runs inference on a sliding accelerometer buffer, and exposes detection state to the UI.",
+      "tags": [
+        "change-notifier",
+        "tflite",
+        "inference"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:lib/services/mesh_network_service.dart",
+      "type": "file",
+      "name": "mesh_network_service.dart",
+      "filePath": "lib/services/mesh_network_service.dart",
+      "summary": "Flutter mesh networking service wrapping Nearby Connections plugin: handles peer discovery, advertisement, message broadcast and chat history.",
+      "tags": [
+        "service",
+        "mesh",
+        "nearby-connections",
+        "p2p"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:lib/services/mesh_network_service.dart:MeshNetworkService",
+      "type": "class",
+      "name": "MeshNetworkService",
+      "filePath": "lib/services/mesh_network_service.dart",
+      "lineRange": [
+        48,
+        316
+      ],
+      "summary": "ChangeNotifier coordinating peer-to-peer mesh state: starts/stops advertising and discovery, broadcasts SosPayloads and chat messages, deduplicates relays.",
+      "tags": [
+        "change-notifier",
+        "mesh",
+        "p2p",
+        "broadcast"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:lib/services/sensor_service.dart",
+      "type": "file",
+      "name": "sensor_service.dart",
+      "filePath": "lib/services/sensor_service.dart",
+      "summary": "Flutter sensor service streaming accelerometer/barometer samples, computing a sliding window buffer and feeding the AI classifier.",
+      "tags": [
+        "service",
+        "sensors",
+        "accelerometer",
+        "barometer"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:lib/services/sensor_service.dart:SensorService",
+      "type": "class",
+      "name": "SensorService",
+      "filePath": "lib/services/sensor_service.dart",
+      "lineRange": [
+        54,
+        196
+      ],
+      "summary": "ChangeNotifier streaming accelerometer/pressure samples and exposing the rolling window to downstream consumers (AI classifier, HITL).",
+      "tags": [
+        "change-notifier",
+        "sensors",
+        "streaming"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:shared/src/androidMain/kotlin/com/allysong/di/AndroidServiceLocator.kt",
+      "type": "file",
+      "name": "AndroidServiceLocator.kt",
+      "filePath": "shared/src/androidMain/kotlin/com/allysong/di/AndroidServiceLocator.kt",
+      "summary": "Manual service locator for the Android target: lazily constructs platform implementations (sensors, barometer, location, mesh, encryption, AI engines, prefs) and the shared AllySongViewModel.",
+      "tags": [
+        "dependency-injection",
+        "service-locator",
+        "kmp",
+        "wiring"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:shared/src/androidMain/kotlin/com/allysong/di/AndroidServiceLocator.kt:AndroidServiceLocator",
+      "type": "class",
+      "name": "AndroidServiceLocator",
+      "filePath": "shared/src/androidMain/kotlin/com/allysong/di/AndroidServiceLocator.kt",
+      "lineRange": [
+        43,
+        101
+      ],
+      "summary": "Holds lazy singletons for every platform-side dependency and assembles AllySongViewModel with a SupervisorJob-scoped CoroutineScope.",
+      "tags": [
+        "service-locator",
+        "lazy-init",
+        "coroutines"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:shared/src/androidMain/kotlin/com/allysong/domain/ai/AndroidDisasterDetectionEngine.kt",
+      "type": "file",
+      "name": "AndroidDisasterDetectionEngine.kt",
+      "filePath": "shared/src/androidMain/kotlin/com/allysong/domain/ai/AndroidDisasterDetectionEngine.kt",
+      "summary": "Android implementation of the DisasterDetectionEngine: loads the bundled TFLite earthquake model, maintains an accelerometer ring buffer, and emits DisasterEvents on detection.",
+      "tags": [
+        "ai",
+        "tflite",
+        "earthquake-detection",
+        "ring-buffer"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:shared/src/androidMain/kotlin/com/allysong/domain/ai/AndroidDisasterDetectionEngine.kt:AndroidDisasterDetectionEngine",
+      "type": "class",
+      "name": "AndroidDisasterDetectionEngine",
+      "filePath": "shared/src/androidMain/kotlin/com/allysong/domain/ai/AndroidDisasterDetectionEngine.kt",
+      "lineRange": [
+        65,
+        452
+      ],
+      "summary": "Owns the TFLite Interpreter, manages a fixed-size accelerometer window, performs feature extraction, and produces DisasterEvent flows for upstream consumers.",
+      "tags": [
+        "tflite",
+        "inference",
+        "ml",
+        "feature-extraction"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:shared/src/androidMain/kotlin/com/allysong/domain/ai/HeuristicTyphoonDetectionEngine.kt",
+      "type": "file",
+      "name": "HeuristicTyphoonDetectionEngine.kt",
+      "filePath": "shared/src/androidMain/kotlin/com/allysong/domain/ai/HeuristicTyphoonDetectionEngine.kt",
+      "summary": "Heuristic typhoon detector that watches barometric pressure trends (drop rate, variance) to flag suspected typhoon onset without ML.",
+      "tags": [
+        "ai",
+        "typhoon-detection",
+        "heuristic",
+        "barometer"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:shared/src/androidMain/kotlin/com/allysong/domain/ai/HeuristicTyphoonDetectionEngine.kt:HeuristicTyphoonDetectionEngine",
+      "type": "class",
+      "name": "HeuristicTyphoonDetectionEngine",
+      "filePath": "shared/src/androidMain/kotlin/com/allysong/domain/ai/HeuristicTyphoonDetectionEngine.kt",
+      "lineRange": [
+        39,
+        126
+      ],
+      "summary": "TyphoonDetectionEngine implementation using rolling barometer statistics and threshold-based rules to emit typhoon DisasterEvents.",
+      "tags": [
+        "heuristic",
+        "barometer",
+        "detection"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:shared/src/androidMain/kotlin/com/allysong/domain/crypto/AesGcmPayloadEncryptor.kt",
+      "type": "file",
+      "name": "AesGcmPayloadEncryptor.kt",
+      "filePath": "shared/src/androidMain/kotlin/com/allysong/domain/crypto/AesGcmPayloadEncryptor.kt",
+      "summary": "AES-GCM PayloadEncryptor implementation for Android using a per-message random IV; encrypts/decrypts mesh payloads with an in-memory shared key.",
+      "tags": [
+        "crypto",
+        "aes-gcm",
+        "encryption",
+        "mesh"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:shared/src/androidMain/kotlin/com/allysong/domain/crypto/AesGcmPayloadEncryptor.kt:AesGcmPayloadEncryptor",
+      "type": "class",
+      "name": "AesGcmPayloadEncryptor",
+      "filePath": "shared/src/androidMain/kotlin/com/allysong/domain/crypto/AesGcmPayloadEncryptor.kt",
+      "lineRange": [
+        32,
+        77
+      ],
+      "summary": "Stateless AES/GCM cipher wrapper that prepends a 12-byte random IV to ciphertext for the mesh transport.",
+      "tags": [
+        "aes-gcm",
+        "encryption"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:shared/src/androidMain/kotlin/com/allysong/domain/mesh/AndroidMeshController.kt",
+      "type": "file",
+      "name": "AndroidMeshController.kt",
+      "filePath": "shared/src/androidMain/kotlin/com/allysong/domain/mesh/AndroidMeshController.kt",
+      "summary": "Android implementation of MeshNetworkController over Google Nearby Connections: handles advertise/discover, encrypted payload exchange, peer registry and reliable broadcast.",
+      "tags": [
+        "mesh",
+        "nearby-connections",
+        "ble",
+        "p2p",
+        "encryption"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:shared/src/androidMain/kotlin/com/allysong/domain/mesh/AndroidMeshController.kt:AndroidMeshController",
+      "type": "class",
+      "name": "AndroidMeshController",
+      "filePath": "shared/src/androidMain/kotlin/com/allysong/domain/mesh/AndroidMeshController.kt",
+      "lineRange": [
+        68,
+        657
+      ],
+      "summary": "Orchestrates Nearby Connections lifecycle, encrypts/decrypts payloads via PayloadEncryptor, deduplicates relays, and exposes peer/state flows to the ViewModel.",
+      "tags": [
+        "nearby-connections",
+        "encryption",
+        "peer-management",
+        "broadcast"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:shared/src/androidMain/kotlin/com/allysong/domain/sensor/AndroidBarometerController.kt",
+      "type": "file",
+      "name": "AndroidBarometerController.kt",
+      "filePath": "shared/src/androidMain/kotlin/com/allysong/domain/sensor/AndroidBarometerController.kt",
+      "summary": "Android BarometerController: registers a Sensor.TYPE_PRESSURE listener and emits BarometerReadings via a Kotlin Flow.",
+      "tags": [
+        "sensor",
+        "barometer",
+        "flow",
+        "android-sdk"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:shared/src/androidMain/kotlin/com/allysong/domain/sensor/AndroidBarometerController.kt:AndroidBarometerController",
+      "type": "class",
+      "name": "AndroidBarometerController",
+      "filePath": "shared/src/androidMain/kotlin/com/allysong/domain/sensor/AndroidBarometerController.kt",
+      "lineRange": [
+        31,
+        89
+      ],
+      "summary": "BarometerController implementation registering a SensorEventListener for pressure readings and forwarding them as BarometerReading events.",
+      "tags": [
+        "sensor-listener",
+        "barometer"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:shared/src/androidMain/kotlin/com/allysong/domain/sensor/AndroidLocationController.kt",
+      "type": "file",
+      "name": "AndroidLocationController.kt",
+      "filePath": "shared/src/androidMain/kotlin/com/allysong/domain/sensor/AndroidLocationController.kt",
+      "summary": "Android implementation of LocationController that wraps FusedLocationProviderClient to emit LocationReading updates as a Flow.",
+      "tags": [
+        "android",
+        "location",
+        "sensor",
+        "platform-impl"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Kotlin actual class for an expect interface; uses callbackFlow to bridge Android LocationCallback into Kotlin Flow."
+    },
+    {
+      "id": "class:shared/src/androidMain/kotlin/com/allysong/domain/sensor/AndroidLocationController.kt:AndroidLocationController",
+      "type": "class",
+      "name": "AndroidLocationController",
+      "filePath": "shared/src/androidMain/kotlin/com/allysong/domain/sensor/AndroidLocationController.kt",
+      "lineRange": [
+        24,
+        77
+      ],
+      "summary": "Android implementation of LocationController using Google FusedLocationProviderClient.",
+      "tags": [
+        "android",
+        "location",
+        "platform-impl"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:shared/src/androidMain/kotlin/com/allysong/domain/sensor/AndroidSensorController.kt",
+      "type": "file",
+      "name": "AndroidSensorController.kt",
+      "filePath": "shared/src/androidMain/kotlin/com/allysong/domain/sensor/AndroidSensorController.kt",
+      "summary": "Android implementation of SensorController that subscribes to TYPE_ACCELEROMETER via SensorManager and emits AccelerometerReading samples.",
+      "tags": [
+        "android",
+        "sensor",
+        "accelerometer",
+        "platform-impl"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:shared/src/androidMain/kotlin/com/allysong/domain/sensor/AndroidSensorController.kt:AndroidSensorController",
+      "type": "class",
+      "name": "AndroidSensorController",
+      "filePath": "shared/src/androidMain/kotlin/com/allysong/domain/sensor/AndroidSensorController.kt",
+      "lineRange": [
+        34,
+        115
+      ],
+      "summary": "Android SensorController that streams accelerometer data through callbackFlow.",
+      "tags": [
+        "android",
+        "accelerometer",
+        "sensor"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:shared/src/androidMain/kotlin/com/allysong/persistence/AllySongPreferences.kt",
+      "type": "file",
+      "name": "AllySongPreferences.kt",
+      "filePath": "shared/src/androidMain/kotlin/com/allysong/persistence/AllySongPreferences.kt",
+      "summary": "SharedPreferences-backed persistence layer storing user profile and app settings on Android.",
+      "tags": [
+        "android",
+        "persistence",
+        "shared-preferences",
+        "settings"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:shared/src/androidMain/kotlin/com/allysong/persistence/AllySongPreferences.kt:AllySongPreferences",
+      "type": "class",
+      "name": "AllySongPreferences",
+      "filePath": "shared/src/androidMain/kotlin/com/allysong/persistence/AllySongPreferences.kt",
+      "lineRange": [
+        23,
+        68
+      ],
+      "summary": "Wraps Android SharedPreferences to persist user profile and app settings.",
+      "tags": [
+        "persistence",
+        "settings"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:shared/src/androidMain/kotlin/com/allysong/ui/components/PlatformImage.kt",
+      "type": "file",
+      "name": "PlatformImage.kt (androidMain)",
+      "filePath": "shared/src/androidMain/kotlin/com/allysong/ui/components/PlatformImage.kt",
+      "summary": "Android actual implementations of rememberImagePicker (using ActivityResultContracts) and Base64Image rendering with bitmap decoding.",
+      "tags": [
+        "android",
+        "compose",
+        "ui-component",
+        "image",
+        "platform-impl"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:shared/src/commonMain/kotlin/com/allysong/domain/ai/DisasterDetectionEngine.kt",
+      "type": "file",
+      "name": "DisasterDetectionEngine.kt",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/ai/DisasterDetectionEngine.kt",
+      "summary": "Defines the cross-platform DisasterDetectionEngine interface that consumes accelerometer readings and produces DisasterEvent flows for earthquake detection.",
+      "tags": [
+        "domain",
+        "ai",
+        "interface",
+        "earthquake-detection"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:shared/src/commonMain/kotlin/com/allysong/domain/ai/DisasterDetectionEngine.kt:DisasterDetectionEngine",
+      "type": "class",
+      "name": "DisasterDetectionEngine",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/ai/DisasterDetectionEngine.kt",
+      "lineRange": [
+        23,
+        54
+      ],
+      "summary": "Interface for on-device earthquake/disaster detection engines that ingest accelerometer readings and emit DisasterEvents.",
+      "tags": [
+        "interface",
+        "ai",
+        "earthquake-detection"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:shared/src/commonMain/kotlin/com/allysong/domain/ai/TyphoonDetectionEngine.kt",
+      "type": "file",
+      "name": "TyphoonDetectionEngine.kt",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/ai/TyphoonDetectionEngine.kt",
+      "summary": "Defines the TyphoonDetectionEngine interface that consumes barometer readings and produces DisasterEvent flows for typhoon/storm detection.",
+      "tags": [
+        "domain",
+        "ai",
+        "interface",
+        "typhoon-detection"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:shared/src/commonMain/kotlin/com/allysong/domain/ai/TyphoonDetectionEngine.kt:TyphoonDetectionEngine",
+      "type": "class",
+      "name": "TyphoonDetectionEngine",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/ai/TyphoonDetectionEngine.kt",
+      "lineRange": [
+        25,
+        51
+      ],
+      "summary": "Interface for typhoon detection engines based on barometric pressure trends.",
+      "tags": [
+        "interface",
+        "ai",
+        "typhoon-detection"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:shared/src/commonMain/kotlin/com/allysong/domain/crypto/PayloadEncryptor.kt",
+      "type": "file",
+      "name": "PayloadEncryptor.kt",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/crypto/PayloadEncryptor.kt",
+      "summary": "Defines the PayloadEncryptor interface for encrypting and decrypting mesh-message payloads in a platform-agnostic way.",
+      "tags": [
+        "domain",
+        "crypto",
+        "interface",
+        "security"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:shared/src/commonMain/kotlin/com/allysong/domain/crypto/PayloadEncryptor.kt:PayloadEncryptor",
+      "type": "class",
+      "name": "PayloadEncryptor",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/crypto/PayloadEncryptor.kt",
+      "lineRange": [
+        17,
+        35
+      ],
+      "summary": "Cross-platform encrypt/decrypt interface for mesh payload bytes.",
+      "tags": [
+        "interface",
+        "crypto"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:shared/src/commonMain/kotlin/com/allysong/domain/mesh/MeshNetworkController.kt",
+      "type": "file",
+      "name": "MeshNetworkController.kt",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/mesh/MeshNetworkController.kt",
+      "summary": "Defines the MeshNetworkController interface that abstracts BLE/Nearby peer discovery, message broadcast, and peer state flows for offline disaster mesh networking.",
+      "tags": [
+        "domain",
+        "mesh",
+        "interface",
+        "networking",
+        "ble"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:shared/src/commonMain/kotlin/com/allysong/domain/mesh/MeshNetworkController.kt:MeshNetworkController",
+      "type": "class",
+      "name": "MeshNetworkController",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/mesh/MeshNetworkController.kt",
+      "lineRange": [
+        30,
+        105
+      ],
+      "summary": "Cross-platform interface for mesh peer discovery, broadcast, and message exchange.",
+      "tags": [
+        "interface",
+        "mesh",
+        "networking"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/AccelerometerReading.kt",
+      "type": "file",
+      "name": "AccelerometerReading.kt",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/model/AccelerometerReading.kt",
+      "summary": "Data class representing a single accelerometer sample with x/y/z axes and timestamp.",
+      "tags": [
+        "domain",
+        "model",
+        "data-model",
+        "sensor"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:shared/src/commonMain/kotlin/com/allysong/domain/model/AccelerometerReading.kt:AccelerometerReading",
+      "type": "class",
+      "name": "AccelerometerReading",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/model/AccelerometerReading.kt",
+      "lineRange": [
+        19,
+        35
+      ],
+      "summary": "Immutable data class for a 3-axis accelerometer reading with timestamp.",
+      "tags": [
+        "data-model",
+        "sensor"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/BarometerReading.kt",
+      "type": "file",
+      "name": "BarometerReading.kt",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/model/BarometerReading.kt",
+      "summary": "Data class capturing a barometric pressure sample (hPa) with timestamp.",
+      "tags": [
+        "domain",
+        "model",
+        "data-model",
+        "sensor"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:shared/src/commonMain/kotlin/com/allysong/domain/model/BarometerReading.kt:BarometerReading",
+      "type": "class",
+      "name": "BarometerReading",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/model/BarometerReading.kt",
+      "lineRange": [
+        20,
+        23
+      ],
+      "summary": "Immutable data class for a barometric pressure reading.",
+      "tags": [
+        "data-model"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/DisasterEvent.kt",
+      "type": "file",
+      "name": "DisasterEvent.kt",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/model/DisasterEvent.kt",
+      "summary": "Defines DisasterType enum and DisasterEvent data class describing a detected disaster (earthquake/typhoon) with confidence and metadata.",
+      "tags": [
+        "domain",
+        "model",
+        "data-model",
+        "disaster"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:shared/src/commonMain/kotlin/com/allysong/domain/model/DisasterEvent.kt:DisasterEvent",
+      "type": "class",
+      "name": "DisasterEvent",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/model/DisasterEvent.kt",
+      "lineRange": [
+        47,
+        52
+      ],
+      "summary": "Data class describing a detected disaster event with type, confidence, timestamp, and metadata.",
+      "tags": [
+        "data-model",
+        "disaster"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:shared/src/commonMain/kotlin/com/allysong/domain/model/DisasterEvent.kt:DisasterType",
+      "type": "class",
+      "name": "DisasterType",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/model/DisasterEvent.kt",
+      "lineRange": [
+        19,
+        45
+      ],
+      "summary": "Enum classifying disaster categories (earthquake, typhoon, etc.).",
+      "tags": [
+        "enum",
+        "data-model"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/LocationReading.kt",
+      "type": "file",
+      "name": "LocationReading.kt",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/model/LocationReading.kt",
+      "summary": "Data class representing a GPS location sample with latitude, longitude, accuracy, and timestamp.",
+      "tags": [
+        "domain",
+        "model",
+        "data-model",
+        "location"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:shared/src/commonMain/kotlin/com/allysong/domain/model/LocationReading.kt:LocationReading",
+      "type": "class",
+      "name": "LocationReading",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/model/LocationReading.kt",
+      "lineRange": [
+        11,
+        16
+      ],
+      "summary": "Immutable data class for a GPS reading.",
+      "tags": [
+        "data-model",
+        "location"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/MeshMessage.kt",
+      "type": "file",
+      "name": "MeshMessage.kt",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/model/MeshMessage.kt",
+      "summary": "Defines MeshMessageType enum and MeshMessage data class used for mesh-network broadcasts (SOS, status, relay, etc.).",
+      "tags": [
+        "domain",
+        "model",
+        "data-model",
+        "mesh",
+        "messaging"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:shared/src/commonMain/kotlin/com/allysong/domain/model/MeshMessage.kt:MeshMessage",
+      "type": "class",
+      "name": "MeshMessage",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/model/MeshMessage.kt",
+      "lineRange": [
+        38,
+        49
+      ],
+      "summary": "Data class representing a mesh-network message with type, sender, payload, and timestamp.",
+      "tags": [
+        "data-model",
+        "mesh"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:shared/src/commonMain/kotlin/com/allysong/domain/model/MeshMessage.kt:MeshMessageType",
+      "type": "class",
+      "name": "MeshMessageType",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/model/MeshMessage.kt",
+      "lineRange": [
+        13,
+        36
+      ],
+      "summary": "Enum of mesh message kinds (SOS, alert, relay, status).",
+      "tags": [
+        "enum",
+        "mesh"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/NotificationEvent.kt",
+      "type": "file",
+      "name": "NotificationEvent.kt",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/model/NotificationEvent.kt",
+      "summary": "Sealed class hierarchy of in-app notification events (toast, banner, dialog) emitted by the ViewModel layer.",
+      "tags": [
+        "domain",
+        "model",
+        "data-model",
+        "notifications"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:shared/src/commonMain/kotlin/com/allysong/domain/model/NotificationEvent.kt:NotificationEvent",
+      "type": "class",
+      "name": "NotificationEvent",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/model/NotificationEvent.kt",
+      "lineRange": [
+        14,
+        35
+      ],
+      "summary": "Sealed class representing different notification event variants for the UI.",
+      "tags": [
+        "sealed-class",
+        "notifications"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/PeerDevice.kt",
+      "type": "file",
+      "name": "PeerDevice.kt",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/model/PeerDevice.kt",
+      "summary": "Defines PeerConnectionState enum and PeerDevice data class describing a discovered mesh peer and its connection state.",
+      "tags": [
+        "domain",
+        "model",
+        "data-model",
+        "mesh"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:shared/src/commonMain/kotlin/com/allysong/domain/model/PeerDevice.kt:PeerDevice",
+      "type": "class",
+      "name": "PeerDevice",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/model/PeerDevice.kt",
+      "lineRange": [
+        29,
+        37
+      ],
+      "summary": "Data class describing a mesh peer with id, name, RSSI, and connection state.",
+      "tags": [
+        "data-model",
+        "mesh",
+        "peer"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:shared/src/commonMain/kotlin/com/allysong/domain/model/PeerDevice.kt:PeerConnectionState",
+      "type": "class",
+      "name": "PeerConnectionState",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/model/PeerDevice.kt",
+      "lineRange": [
+        12,
+        27
+      ],
+      "summary": "Enum of peer connection states (discovered, connecting, connected, lost).",
+      "tags": [
+        "enum",
+        "mesh"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:shared/src/commonMain/kotlin/com/allysong/domain/sensor/BarometerController.kt",
+      "type": "file",
+      "name": "BarometerController.kt",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/sensor/BarometerController.kt",
+      "summary": "Cross-platform BarometerController interface emitting BarometerReading flows from device barometric pressure sensors.",
+      "tags": [
+        "domain",
+        "sensor",
+        "interface",
+        "barometer"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:shared/src/commonMain/kotlin/com/allysong/domain/sensor/BarometerController.kt:BarometerController",
+      "type": "class",
+      "name": "BarometerController",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/sensor/BarometerController.kt",
+      "lineRange": [
+        28,
+        53
+      ],
+      "summary": "Cross-platform interface for streaming barometric pressure readings.",
+      "tags": [
+        "interface",
+        "sensor",
+        "barometer"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:shared/src/commonMain/kotlin/com/allysong/domain/sensor/LocationController.kt",
+      "type": "file",
+      "name": "LocationController.kt",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/sensor/LocationController.kt",
+      "summary": "Cross-platform LocationController interface emitting LocationReading flows.",
+      "tags": [
+        "domain",
+        "sensor",
+        "interface",
+        "location"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:shared/src/commonMain/kotlin/com/allysong/domain/sensor/LocationController.kt:LocationController",
+      "type": "class",
+      "name": "LocationController",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/sensor/LocationController.kt",
+      "lineRange": [
+        13,
+        18
+      ],
+      "summary": "Cross-platform interface for streaming GPS location readings.",
+      "tags": [
+        "interface",
+        "location"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:shared/src/commonMain/kotlin/com/allysong/domain/sensor/SensorController.kt",
+      "type": "file",
+      "name": "SensorController.kt",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/sensor/SensorController.kt",
+      "summary": "Cross-platform SensorController interface emitting AccelerometerReading flows from device motion sensors.",
+      "tags": [
+        "domain",
+        "sensor",
+        "interface",
+        "accelerometer"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:shared/src/commonMain/kotlin/com/allysong/domain/sensor/SensorController.kt:SensorController",
+      "type": "class",
+      "name": "SensorController",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/domain/sensor/SensorController.kt",
+      "lineRange": [
+        29,
+        54
+      ],
+      "summary": "Cross-platform interface for streaming accelerometer readings.",
+      "tags": [
+        "interface",
+        "sensor",
+        "accelerometer"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:shared/src/commonMain/kotlin/com/allysong/ui/components/PlatformImage.kt",
+      "type": "file",
+      "name": "PlatformImage.kt (commonMain)",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/ui/components/PlatformImage.kt",
+      "summary": "Common Compose declarations: ImagePickerHandle data class plus expect functions rememberImagePicker and Base64Image to be implemented per platform.",
+      "tags": [
+        "compose",
+        "ui-component",
+        "image",
+        "expect-actual"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Uses Kotlin expect/actual mechanism so platform-specific image picking and decoding is supplied by androidMain/iosMain."
+    },
+    {
+      "id": "file:shared/src/commonMain/kotlin/com/allysong/ui/navigation/AppNavigation.kt",
+      "type": "file",
+      "name": "AppNavigation.kt",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/ui/navigation/AppNavigation.kt",
+      "summary": "Top-level Compose navigation host (AllySongApp) that wires AllySongViewModel state to the four main screens (Dashboard, CommunicationMode, HITL, ManualSOS).",
+      "tags": [
+        "compose",
+        "navigation",
+        "ui",
+        "entry-point"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:shared/src/commonMain/kotlin/com/allysong/ui/navigation/AppNavigation.kt:AllySongApp",
+      "type": "function",
+      "name": "AllySongApp",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/ui/navigation/AppNavigation.kt",
+      "lineRange": [
+        29,
+        93
+      ],
+      "summary": "Composable root that selects and renders the active screen based on AllySongViewModel state.",
+      "tags": [
+        "composable",
+        "navigation",
+        "entry-point"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:shared/src/commonMain/kotlin/com/allysong/ui/screens/CommunicationModeScreen.kt",
+      "type": "file",
+      "name": "CommunicationModeScreen.kt",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/ui/screens/CommunicationModeScreen.kt",
+      "summary": "Compose screen for the mesh communication mode showing discovered peers, message log, and broadcast controls for SOS/status messages.",
+      "tags": [
+        "compose",
+        "screen",
+        "mesh",
+        "ui"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:shared/src/commonMain/kotlin/com/allysong/ui/screens/CommunicationModeScreen.kt:CommunicationModeScreen",
+      "type": "function",
+      "name": "CommunicationModeScreen",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/ui/screens/CommunicationModeScreen.kt",
+      "lineRange": [
+        51,
+        367
+      ],
+      "summary": "Top-level Composable rendering the mesh communication mode UI with peer list and message broadcast controls.",
+      "tags": [
+        "composable",
+        "screen",
+        "mesh"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:shared/src/commonMain/kotlin/com/allysong/ui/screens/HITLScreen.kt",
+      "type": "file",
+      "name": "HITLScreen.kt",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/ui/screens/HITLScreen.kt",
+      "summary": "Compose human-in-the-loop screen prompting the user to confirm or dismiss AI-detected DisasterEvents before broadcasting alerts.",
+      "tags": [
+        "compose",
+        "screen",
+        "hitl",
+        "ui",
+        "ai"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:shared/src/commonMain/kotlin/com/allysong/ui/screens/HITLScreen.kt:HITLScreen",
+      "type": "function",
+      "name": "HITLScreen",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/ui/screens/HITLScreen.kt",
+      "lineRange": [
+        39,
+        338
+      ],
+      "summary": "Composable rendering the HITL confirmation flow for a pending DisasterEvent.",
+      "tags": [
+        "composable",
+        "screen",
+        "hitl"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:shared/src/commonMain/kotlin/com/allysong/ui/screens/MainDashboardScreen.kt",
+      "type": "file",
+      "name": "MainDashboardScreen.kt",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/ui/screens/MainDashboardScreen.kt",
+      "summary": "Primary Compose dashboard surfacing live sensor status (accelerometer, barometer, location), AI detection state, and quick-action buttons.",
+      "tags": [
+        "compose",
+        "screen",
+        "dashboard",
+        "ui",
+        "entry-point"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:shared/src/commonMain/kotlin/com/allysong/ui/screens/MainDashboardScreen.kt:MainDashboardScreen",
+      "type": "function",
+      "name": "MainDashboardScreen",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/ui/screens/MainDashboardScreen.kt",
+      "lineRange": [
+        41,
+        411
+      ],
+      "summary": "Top-level Composable for the main dashboard with sensor cards and quick actions.",
+      "tags": [
+        "composable",
+        "screen",
+        "dashboard"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:shared/src/commonMain/kotlin/com/allysong/ui/screens/ManualSOSScreen.kt",
+      "type": "file",
+      "name": "ManualSOSScreen.kt",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/ui/screens/ManualSOSScreen.kt",
+      "summary": "Compose screen letting the user manually compose and broadcast an SOS mesh message with optional photo attachment and severity selection.",
+      "tags": [
+        "compose",
+        "screen",
+        "sos",
+        "ui"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:shared/src/commonMain/kotlin/com/allysong/ui/screens/ManualSOSScreen.kt:ManualSOSScreen",
+      "type": "function",
+      "name": "ManualSOSScreen",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/ui/screens/ManualSOSScreen.kt",
+      "lineRange": [
+        45,
+        249
+      ],
+      "summary": "Composable rendering the manual SOS broadcast screen with form controls and submit action.",
+      "tags": [
+        "composable",
+        "screen",
+        "sos"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:shared/src/commonMain/kotlin/com/allysong/ui/theme/AllySongTheme.kt",
+      "type": "file",
+      "name": "AllySongTheme.kt",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/ui/theme/AllySongTheme.kt",
+      "summary": "Defines the AllySong Compose Material 3 color palette, typography, and the AllySongTheme composable wrapper applied across all UI screens.",
+      "tags": [
+        "ui-theme",
+        "compose",
+        "material3",
+        "design-system"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Kotlin Multiplatform commonMain Compose Multiplatform theme definition shared by Android (and future iOS) UIs."
+    },
+    {
+      "id": "file:shared/src/commonMain/kotlin/com/allysong/viewmodel/AllySongViewModel.kt",
+      "type": "file",
+      "name": "AllySongViewModel.kt",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/viewmodel/AllySongViewModel.kt",
+      "summary": "Central KMP ViewModel orchestrating sensors, on-device disaster detection (earthquake + typhoon), mesh networking, and UI state for the AllySong app.",
+      "tags": [
+        "viewmodel",
+        "state-management",
+        "orchestrator",
+        "coroutines",
+        "disaster-detection"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Uses StateFlow for UI state, sealed ServiceCommand hierarchy for cross-platform background-service signaling, and an AppScreen enum for navigation."
+    },
+    {
+      "id": "class:shared/src/commonMain/kotlin/com/allysong/viewmodel/AllySongViewModel.kt:AllySongViewModel",
+      "type": "class",
+      "name": "AllySongViewModel",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/viewmodel/AllySongViewModel.kt",
+      "lineRange": [
+        78,
+        635
+      ],
+      "summary": "Primary ViewModel coordinating sensor controllers, disaster detection engines, and mesh networking; exposes AllySongUiState and dispatches ServiceCommands to platform code.",
+      "tags": [
+        "viewmodel",
+        "orchestrator",
+        "state-flow",
+        "lifecycle"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:shared/src/commonMain/kotlin/com/allysong/viewmodel/AllySongViewModel.kt:AllySongUiState",
+      "type": "class",
+      "name": "AllySongUiState",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/viewmodel/AllySongViewModel.kt",
+      "lineRange": [
+        40,
+        60
+      ],
+      "summary": "Immutable data class capturing the full UI state — current screen, sensor readings, peer list, detected events, and operational flags.",
+      "tags": [
+        "data-class",
+        "ui-state",
+        "immutable"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:shared/src/commonMain/kotlin/com/allysong/viewmodel/AllySongViewModel.kt:ServiceCommand",
+      "type": "class",
+      "name": "ServiceCommand",
+      "filePath": "shared/src/commonMain/kotlin/com/allysong/viewmodel/AllySongViewModel.kt",
+      "lineRange": [
+        61,
+        77
+      ],
+      "summary": "Sealed hierarchy of commands the shared ViewModel emits for the platform-specific foreground service to act upon (start/stop sensing, broadcast SOS, etc.).",
+      "tags": [
+        "sealed-class",
+        "command-pattern",
+        "ipc"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:train_seismic_model.py",
+      "type": "file",
+      "name": "train_seismic_model.py",
+      "filePath": "train_seismic_model.py",
+      "summary": "Synthetic-data generator and Keras training pipeline that produces the on-device TFLite seismic-wave (P/S/background/human-activity) classification model.",
+      "tags": [
+        "machine-learning",
+        "training-script",
+        "tflite",
+        "synthetic-data",
+        "entry-point"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Generates synthetic accelerometer signals (P-wave, S-wave, background, human activity) then trains a 1D CNN exported to TFLite for the mobile app."
+    },
+    {
+      "id": "function:train_seismic_model.py:generate_p_wave",
+      "type": "function",
+      "name": "generate_p_wave",
+      "filePath": "train_seismic_model.py",
+      "lineRange": [
+        123,
+        155
+      ],
+      "summary": "Synthesizes a P-wave accelerometer sample with a damped sinusoid plus noise representing the primary seismic compression wave.",
+      "tags": [
+        "synthetic-data",
+        "signal-generation",
+        "seismic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:train_seismic_model.py:generate_s_wave",
+      "type": "function",
+      "name": "generate_s_wave",
+      "filePath": "train_seismic_model.py",
+      "lineRange": [
+        158,
+        191
+      ],
+      "summary": "Synthesizes an S-wave accelerometer sample with stronger lateral oscillations representing the secondary shear wave.",
+      "tags": [
+        "synthetic-data",
+        "signal-generation",
+        "seismic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:train_seismic_model.py:generate_human_activity",
+      "type": "function",
+      "name": "generate_human_activity",
+      "filePath": "train_seismic_model.py",
+      "lineRange": [
+        194,
+        460
+      ],
+      "summary": "Generates a wide variety of synthetic human-activity accelerometer samples (walking, running, dropping, tapping, etc.) used as the negative/non-seismic training class.",
+      "tags": [
+        "synthetic-data",
+        "signal-generation",
+        "negative-class"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:train_seismic_model.py:generate_background",
+      "type": "function",
+      "name": "generate_background",
+      "filePath": "train_seismic_model.py",
+      "lineRange": [
+        101,
+        120
+      ],
+      "summary": "Generates low-amplitude background-noise accelerometer samples representing a stationary device.",
+      "tags": [
+        "synthetic-data",
+        "signal-generation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:train_seismic_model.py:build_model",
+      "type": "function",
+      "name": "build_model",
+      "filePath": "train_seismic_model.py",
+      "lineRange": [
+        465,
+        507
+      ],
+      "summary": "Builds the 1D convolutional Keras classifier that consumes accelerometer windows and predicts P-wave / S-wave / background / human-activity classes.",
+      "tags": [
+        "model-architecture",
+        "keras",
+        "cnn"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:train_seismic_model.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "train_seismic_model.py",
+      "lineRange": [
+        512,
+        654
+      ],
+      "summary": "End-to-end driver: synthesizes the dataset, trains the CNN, evaluates accuracy, and exports the resulting model to a TFLite file consumed by the Android app.",
+      "tags": [
+        "entry-point",
+        "training-loop",
+        "tflite-export"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:android/app/build.gradle",
+      "type": "config",
+      "name": "build.gradle",
+      "filePath": "android/app/build.gradle",
+      "summary": "Legacy Flutter Android app module Gradle build file (Groovy DSL) defining application id, SDK levels, and Flutter plugin wiring.",
+      "tags": [
+        "gradle",
+        "android",
+        "flutter",
+        "build-system"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:android/app/src/main/AndroidManifest.xml",
+      "type": "config",
+      "name": "AndroidManifest.xml",
+      "filePath": "android/app/src/main/AndroidManifest.xml",
+      "summary": "Flutter Android app manifest declaring the FlutterActivity, required permissions (location, BLE, sensors), and launcher intent filter.",
+      "tags": [
+        "android",
+        "manifest",
+        "permissions",
+        "flutter"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:android/app/src/main/res/drawable/launch_background.xml",
+      "type": "config",
+      "name": "launch_background.xml",
+      "filePath": "android/app/src/main/res/drawable/launch_background.xml",
+      "summary": "Splash-screen drawable resource used as the windowBackground while the Flutter engine boots.",
+      "tags": [
+        "android",
+        "resource",
+        "drawable",
+        "splash"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:android/app/src/main/res/values/styles.xml",
+      "type": "config",
+      "name": "styles.xml",
+      "filePath": "android/app/src/main/res/values/styles.xml",
+      "summary": "Defines the Flutter launch and normal Android themes referenced by the manifest.",
+      "tags": [
+        "android",
+        "resource",
+        "theme",
+        "styles"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:android/build.gradle",
+      "type": "config",
+      "name": "build.gradle",
+      "filePath": "android/build.gradle",
+      "summary": "Top-level Gradle build script for the legacy Flutter Android project — declares repositories and the Android Gradle Plugin version.",
+      "tags": [
+        "gradle",
+        "build-system",
+        "android",
+        "flutter"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:android/settings.gradle",
+      "type": "config",
+      "name": "settings.gradle",
+      "filePath": "android/settings.gradle",
+      "summary": "Flutter Android Gradle settings file including the :app module and Flutter plugin loader.",
+      "tags": [
+        "gradle",
+        "settings",
+        "flutter"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:androidApp/build.gradle.kts",
+      "type": "config",
+      "name": "build.gradle.kts",
+      "filePath": "androidApp/build.gradle.kts",
+      "summary": "Kotlin DSL build script for the native Android application module — wires Compose, the :shared KMP module, and Android-specific dependencies (BLE, location, Nearby).",
+      "tags": [
+        "gradle",
+        "kotlin-dsl",
+        "android",
+        "kmp",
+        "build-system"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:androidApp/src/main/AndroidManifest.xml",
+      "type": "config",
+      "name": "AndroidManifest.xml",
+      "filePath": "androidApp/src/main/AndroidManifest.xml",
+      "summary": "Native AllySong Android app manifest declaring the main activity, foreground sensing service, and the full set of runtime permissions for sensors, location, and Bluetooth/Nearby mesh.",
+      "tags": [
+        "android",
+        "manifest",
+        "permissions",
+        "foreground-service"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:androidApp/src/main/res/values/themes.xml",
+      "type": "config",
+      "name": "themes.xml",
+      "filePath": "androidApp/src/main/res/values/themes.xml",
+      "summary": "Defines the base Material3 Android theme applied to the AllySong activity before the Compose theme takes over.",
+      "tags": [
+        "android",
+        "theme",
+        "material3",
+        "resource"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:androidApp/src/main/res/xml/backup_rules.xml",
+      "type": "config",
+      "name": "backup_rules.xml",
+      "filePath": "androidApp/src/main/res/xml/backup_rules.xml",
+      "summary": "Auto-backup rules controlling which app files are included in Android's automatic cloud backup.",
+      "tags": [
+        "android",
+        "backup",
+        "resource"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:androidApp/src/main/res/xml/data_extraction_rules.xml",
+      "type": "config",
+      "name": "data_extraction_rules.xml",
+      "filePath": "androidApp/src/main/res/xml/data_extraction_rules.xml",
+      "summary": "Android 12+ data-extraction rules governing what app data may be transferred during cloud backup or device-to-device migration.",
+      "tags": [
+        "android",
+        "backup",
+        "privacy",
+        "resource"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:build.gradle.kts",
+      "type": "config",
+      "name": "build.gradle.kts",
+      "filePath": "build.gradle.kts",
+      "summary": "Root Gradle build script declaring shared plugin versions (Kotlin Multiplatform, Android, Compose) for all sub-projects.",
+      "tags": [
+        "gradle",
+        "kotlin-dsl",
+        "build-system",
+        "root"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:gradle.properties",
+      "type": "config",
+      "name": "gradle.properties",
+      "filePath": "gradle.properties",
+      "summary": "Project-wide Gradle/Kotlin/Android build flags — JVM args, AndroidX usage, Kotlin code style, and KMP-related toggles.",
+      "tags": [
+        "gradle",
+        "properties",
+        "build-system"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:settings.gradle.kts",
+      "type": "config",
+      "name": "settings.gradle.kts",
+      "filePath": "settings.gradle.kts",
+      "summary": "Root Gradle settings file declaring plugin/dependency repositories and including the :shared and :androidApp modules.",
+      "tags": [
+        "gradle",
+        "kotlin-dsl",
+        "settings",
+        "kmp"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:shared/build.gradle.kts",
+      "type": "config",
+      "name": "build.gradle.kts",
+      "filePath": "shared/build.gradle.kts",
+      "summary": "Build script for the shared KMP module — configures Android, iOS, and JVM targets, Compose Multiplatform, Coroutines, and serialization dependencies for cross-platform code.",
+      "tags": [
+        "gradle",
+        "kotlin-dsl",
+        "kmp",
+        "compose-multiplatform",
+        "build-system"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Comprehensive project README describing AllySong's offline disaster-response architecture, KMP layout, ML pipeline, mesh networking, build/run instructions, and roadmap.",
+      "tags": [
+        "documentation",
+        "entry-point",
+        "overview",
+        "architecture"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:assets/models/README.txt",
+      "type": "document",
+      "name": "README.txt",
+      "filePath": "assets/models/README.txt",
+      "summary": "Short note explaining where the trained TFLite seismic model file is expected to be placed for the Android app to load it.",
+      "tags": [
+        "documentation",
+        "ml-assets",
+        "instructions"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:gradlew.bat",
+      "type": "file",
+      "name": "gradlew.bat",
+      "filePath": "gradlew.bat",
+      "summary": "Windows batch wrapper that bootstraps and invokes the project's pinned Gradle distribution.",
+      "tags": [
+        "build-system",
+        "gradle-wrapper",
+        "windows",
+        "script"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:androidApp/src/main/java/com/allysong/AllySongApplication.kt",
+      "target": "class:androidApp/src/main/java/com/allysong/AllySongApplication.kt:AllySongApplication",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:androidApp/src/main/java/com/allysong/AllySongService.kt",
+      "target": "class:androidApp/src/main/java/com/allysong/AllySongService.kt:AllySongService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:androidApp/src/main/java/com/allysong/DisasterOverlayManager.kt",
+      "target": "class:androidApp/src/main/java/com/allysong/DisasterOverlayManager.kt:DisasterOverlayManager",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:androidApp/src/main/java/com/allysong/MainActivity.kt",
+      "target": "class:androidApp/src/main/java/com/allysong/MainActivity.kt:MainActivity",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/main.dart",
+      "target": "class:lib/main.dart:AllySongApp",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/models/sos_payload.dart",
+      "target": "class:lib/models/sos_payload.dart:SosPayload",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/screens/chat_screen.dart",
+      "target": "class:lib/screens/chat_screen.dart:_ChatScreenState",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/screens/hitl_screen.dart",
+      "target": "class:lib/screens/hitl_screen.dart:_HITLScreenState",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/screens/home_screen.dart",
+      "target": "class:lib/screens/home_screen.dart:_HomeScreenState",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/services/ai_classifier_service.dart",
+      "target": "class:lib/services/ai_classifier_service.dart:AiClassifierService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/services/mesh_network_service.dart",
+      "target": "class:lib/services/mesh_network_service.dart:MeshNetworkService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/services/sensor_service.dart",
+      "target": "class:lib/services/sensor_service.dart:SensorService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:shared/src/androidMain/kotlin/com/allysong/di/AndroidServiceLocator.kt",
+      "target": "class:shared/src/androidMain/kotlin/com/allysong/di/AndroidServiceLocator.kt:AndroidServiceLocator",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:shared/src/androidMain/kotlin/com/allysong/domain/ai/AndroidDisasterDetectionEngine.kt",
+      "target": "class:shared/src/androidMain/kotlin/com/allysong/domain/ai/AndroidDisasterDetectionEngine.kt:AndroidDisasterDetectionEngine",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:shared/src/androidMain/kotlin/com/allysong/domain/ai/HeuristicTyphoonDetectionEngine.kt",
+      "target": "class:shared/src/androidMain/kotlin/com/allysong/domain/ai/HeuristicTyphoonDetectionEngine.kt:HeuristicTyphoonDetectionEngine",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:shared/src/androidMain/kotlin/com/allysong/domain/crypto/AesGcmPayloadEncryptor.kt",
+      "target": "class:shared/src/androidMain/kotlin/com/allysong/domain/crypto/AesGcmPayloadEncryptor.kt:AesGcmPayloadEncryptor",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:shared/src/androidMain/kotlin/com/allysong/domain/mesh/AndroidMeshController.kt",
+      "target": "class:shared/src/androidMain/kotlin/com/allysong/domain/mesh/AndroidMeshController.kt:AndroidMeshController",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:shared/src/androidMain/kotlin/com/allysong/domain/sensor/AndroidBarometerController.kt",
+      "target": "class:shared/src/androidMain/kotlin/com/allysong/domain/sensor/AndroidBarometerController.kt:AndroidBarometerController",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:androidApp/src/main/java/com/allysong/AllySongApplication.kt",
+      "target": "file:shared/src/androidMain/kotlin/com/allysong/di/AndroidServiceLocator.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:androidApp/src/main/java/com/allysong/AllySongApplication.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/NotificationEvent.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:androidApp/src/main/java/com/allysong/AllySongService.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/NotificationEvent.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:androidApp/src/main/java/com/allysong/BootReceiver.kt",
+      "target": "file:shared/src/androidMain/kotlin/com/allysong/persistence/AllySongPreferences.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:androidApp/src/main/java/com/allysong/DisasterOverlayManager.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/DisasterEvent.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/androidMain/kotlin/com/allysong/di/AndroidServiceLocator.kt",
+      "target": "file:shared/src/androidMain/kotlin/com/allysong/domain/ai/AndroidDisasterDetectionEngine.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/androidMain/kotlin/com/allysong/di/AndroidServiceLocator.kt",
+      "target": "file:shared/src/androidMain/kotlin/com/allysong/domain/ai/HeuristicTyphoonDetectionEngine.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/androidMain/kotlin/com/allysong/di/AndroidServiceLocator.kt",
+      "target": "file:shared/src/androidMain/kotlin/com/allysong/domain/crypto/AesGcmPayloadEncryptor.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/androidMain/kotlin/com/allysong/di/AndroidServiceLocator.kt",
+      "target": "file:shared/src/androidMain/kotlin/com/allysong/domain/mesh/AndroidMeshController.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/androidMain/kotlin/com/allysong/di/AndroidServiceLocator.kt",
+      "target": "file:shared/src/androidMain/kotlin/com/allysong/domain/sensor/AndroidBarometerController.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/androidMain/kotlin/com/allysong/di/AndroidServiceLocator.kt",
+      "target": "file:shared/src/androidMain/kotlin/com/allysong/domain/sensor/AndroidLocationController.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/androidMain/kotlin/com/allysong/di/AndroidServiceLocator.kt",
+      "target": "file:shared/src/androidMain/kotlin/com/allysong/domain/sensor/AndroidSensorController.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/androidMain/kotlin/com/allysong/di/AndroidServiceLocator.kt",
+      "target": "file:shared/src/androidMain/kotlin/com/allysong/persistence/AllySongPreferences.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/androidMain/kotlin/com/allysong/di/AndroidServiceLocator.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/domain/ai/DisasterDetectionEngine.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/androidMain/kotlin/com/allysong/di/AndroidServiceLocator.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/domain/ai/TyphoonDetectionEngine.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/androidMain/kotlin/com/allysong/di/AndroidServiceLocator.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/domain/crypto/PayloadEncryptor.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/androidMain/kotlin/com/allysong/di/AndroidServiceLocator.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/domain/mesh/MeshNetworkController.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/androidMain/kotlin/com/allysong/di/AndroidServiceLocator.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/domain/sensor/BarometerController.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/androidMain/kotlin/com/allysong/di/AndroidServiceLocator.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/domain/sensor/LocationController.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/androidMain/kotlin/com/allysong/di/AndroidServiceLocator.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/domain/sensor/SensorController.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/androidMain/kotlin/com/allysong/di/AndroidServiceLocator.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/viewmodel/AllySongViewModel.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/androidMain/kotlin/com/allysong/domain/ai/AndroidDisasterDetectionEngine.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/AccelerometerReading.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/androidMain/kotlin/com/allysong/domain/ai/AndroidDisasterDetectionEngine.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/DisasterEvent.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/androidMain/kotlin/com/allysong/domain/ai/HeuristicTyphoonDetectionEngine.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/BarometerReading.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/androidMain/kotlin/com/allysong/domain/ai/HeuristicTyphoonDetectionEngine.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/DisasterEvent.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/androidMain/kotlin/com/allysong/domain/mesh/AndroidMeshController.kt",
+      "target": "file:shared/src/androidMain/kotlin/com/allysong/domain/crypto/AesGcmPayloadEncryptor.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/androidMain/kotlin/com/allysong/domain/mesh/AndroidMeshController.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/domain/crypto/PayloadEncryptor.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/androidMain/kotlin/com/allysong/domain/sensor/AndroidBarometerController.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/BarometerReading.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/androidMain/kotlin/com/allysong/domain/sensor/AndroidLocationController.kt",
+      "target": "class:shared/src/androidMain/kotlin/com/allysong/domain/sensor/AndroidLocationController.kt:AndroidLocationController",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:shared/src/androidMain/kotlin/com/allysong/domain/sensor/AndroidLocationController.kt",
+      "target": "class:shared/src/androidMain/kotlin/com/allysong/domain/sensor/AndroidLocationController.kt:AndroidLocationController",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:shared/src/androidMain/kotlin/com/allysong/domain/sensor/AndroidLocationController.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/LocationReading.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "class:shared/src/androidMain/kotlin/com/allysong/domain/sensor/AndroidLocationController.kt:AndroidLocationController",
+      "target": "class:shared/src/commonMain/kotlin/com/allysong/domain/sensor/LocationController.kt:LocationController",
+      "type": "implements",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "file:shared/src/androidMain/kotlin/com/allysong/domain/sensor/AndroidSensorController.kt",
+      "target": "class:shared/src/androidMain/kotlin/com/allysong/domain/sensor/AndroidSensorController.kt:AndroidSensorController",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:shared/src/androidMain/kotlin/com/allysong/domain/sensor/AndroidSensorController.kt",
+      "target": "class:shared/src/androidMain/kotlin/com/allysong/domain/sensor/AndroidSensorController.kt:AndroidSensorController",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:shared/src/androidMain/kotlin/com/allysong/domain/sensor/AndroidSensorController.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/AccelerometerReading.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "class:shared/src/androidMain/kotlin/com/allysong/domain/sensor/AndroidSensorController.kt:AndroidSensorController",
+      "target": "class:shared/src/commonMain/kotlin/com/allysong/domain/sensor/SensorController.kt:SensorController",
+      "type": "implements",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "file:shared/src/androidMain/kotlin/com/allysong/persistence/AllySongPreferences.kt",
+      "target": "class:shared/src/androidMain/kotlin/com/allysong/persistence/AllySongPreferences.kt:AllySongPreferences",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:shared/src/androidMain/kotlin/com/allysong/persistence/AllySongPreferences.kt",
+      "target": "class:shared/src/androidMain/kotlin/com/allysong/persistence/AllySongPreferences.kt:AllySongPreferences",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/domain/ai/DisasterDetectionEngine.kt",
+      "target": "class:shared/src/commonMain/kotlin/com/allysong/domain/ai/DisasterDetectionEngine.kt:DisasterDetectionEngine",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/domain/ai/DisasterDetectionEngine.kt",
+      "target": "class:shared/src/commonMain/kotlin/com/allysong/domain/ai/DisasterDetectionEngine.kt:DisasterDetectionEngine",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/domain/ai/DisasterDetectionEngine.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/AccelerometerReading.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/domain/ai/DisasterDetectionEngine.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/DisasterEvent.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/domain/ai/TyphoonDetectionEngine.kt",
+      "target": "class:shared/src/commonMain/kotlin/com/allysong/domain/ai/TyphoonDetectionEngine.kt:TyphoonDetectionEngine",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/domain/ai/TyphoonDetectionEngine.kt",
+      "target": "class:shared/src/commonMain/kotlin/com/allysong/domain/ai/TyphoonDetectionEngine.kt:TyphoonDetectionEngine",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/domain/ai/TyphoonDetectionEngine.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/BarometerReading.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/domain/ai/TyphoonDetectionEngine.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/DisasterEvent.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/domain/crypto/PayloadEncryptor.kt",
+      "target": "class:shared/src/commonMain/kotlin/com/allysong/domain/crypto/PayloadEncryptor.kt:PayloadEncryptor",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/domain/crypto/PayloadEncryptor.kt",
+      "target": "class:shared/src/commonMain/kotlin/com/allysong/domain/crypto/PayloadEncryptor.kt:PayloadEncryptor",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/domain/mesh/MeshNetworkController.kt",
+      "target": "class:shared/src/commonMain/kotlin/com/allysong/domain/mesh/MeshNetworkController.kt:MeshNetworkController",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/domain/mesh/MeshNetworkController.kt",
+      "target": "class:shared/src/commonMain/kotlin/com/allysong/domain/mesh/MeshNetworkController.kt:MeshNetworkController",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/domain/mesh/MeshNetworkController.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/MeshMessage.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/domain/mesh/MeshNetworkController.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/PeerDevice.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/AccelerometerReading.kt",
+      "target": "class:shared/src/commonMain/kotlin/com/allysong/domain/model/AccelerometerReading.kt:AccelerometerReading",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/AccelerometerReading.kt",
+      "target": "class:shared/src/commonMain/kotlin/com/allysong/domain/model/AccelerometerReading.kt:AccelerometerReading",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/BarometerReading.kt",
+      "target": "class:shared/src/commonMain/kotlin/com/allysong/domain/model/BarometerReading.kt:BarometerReading",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/BarometerReading.kt",
+      "target": "class:shared/src/commonMain/kotlin/com/allysong/domain/model/BarometerReading.kt:BarometerReading",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/DisasterEvent.kt",
+      "target": "class:shared/src/commonMain/kotlin/com/allysong/domain/model/DisasterEvent.kt:DisasterEvent",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/DisasterEvent.kt",
+      "target": "class:shared/src/commonMain/kotlin/com/allysong/domain/model/DisasterEvent.kt:DisasterType",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/DisasterEvent.kt",
+      "target": "class:shared/src/commonMain/kotlin/com/allysong/domain/model/DisasterEvent.kt:DisasterEvent",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/DisasterEvent.kt",
+      "target": "class:shared/src/commonMain/kotlin/com/allysong/domain/model/DisasterEvent.kt:DisasterType",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/LocationReading.kt",
+      "target": "class:shared/src/commonMain/kotlin/com/allysong/domain/model/LocationReading.kt:LocationReading",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/LocationReading.kt",
+      "target": "class:shared/src/commonMain/kotlin/com/allysong/domain/model/LocationReading.kt:LocationReading",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/MeshMessage.kt",
+      "target": "class:shared/src/commonMain/kotlin/com/allysong/domain/model/MeshMessage.kt:MeshMessage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/MeshMessage.kt",
+      "target": "class:shared/src/commonMain/kotlin/com/allysong/domain/model/MeshMessage.kt:MeshMessageType",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/MeshMessage.kt",
+      "target": "class:shared/src/commonMain/kotlin/com/allysong/domain/model/MeshMessage.kt:MeshMessage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/MeshMessage.kt",
+      "target": "class:shared/src/commonMain/kotlin/com/allysong/domain/model/MeshMessage.kt:MeshMessageType",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/NotificationEvent.kt",
+      "target": "class:shared/src/commonMain/kotlin/com/allysong/domain/model/NotificationEvent.kt:NotificationEvent",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/NotificationEvent.kt",
+      "target": "class:shared/src/commonMain/kotlin/com/allysong/domain/model/NotificationEvent.kt:NotificationEvent",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/PeerDevice.kt",
+      "target": "class:shared/src/commonMain/kotlin/com/allysong/domain/model/PeerDevice.kt:PeerDevice",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/PeerDevice.kt",
+      "target": "class:shared/src/commonMain/kotlin/com/allysong/domain/model/PeerDevice.kt:PeerConnectionState",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/PeerDevice.kt",
+      "target": "class:shared/src/commonMain/kotlin/com/allysong/domain/model/PeerDevice.kt:PeerDevice",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/PeerDevice.kt",
+      "target": "class:shared/src/commonMain/kotlin/com/allysong/domain/model/PeerDevice.kt:PeerConnectionState",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/domain/sensor/BarometerController.kt",
+      "target": "class:shared/src/commonMain/kotlin/com/allysong/domain/sensor/BarometerController.kt:BarometerController",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/domain/sensor/BarometerController.kt",
+      "target": "class:shared/src/commonMain/kotlin/com/allysong/domain/sensor/BarometerController.kt:BarometerController",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/domain/sensor/BarometerController.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/BarometerReading.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/domain/sensor/LocationController.kt",
+      "target": "class:shared/src/commonMain/kotlin/com/allysong/domain/sensor/LocationController.kt:LocationController",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/domain/sensor/LocationController.kt",
+      "target": "class:shared/src/commonMain/kotlin/com/allysong/domain/sensor/LocationController.kt:LocationController",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/domain/sensor/LocationController.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/LocationReading.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/domain/sensor/SensorController.kt",
+      "target": "class:shared/src/commonMain/kotlin/com/allysong/domain/sensor/SensorController.kt:SensorController",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/domain/sensor/SensorController.kt",
+      "target": "class:shared/src/commonMain/kotlin/com/allysong/domain/sensor/SensorController.kt:SensorController",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/domain/sensor/SensorController.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/AccelerometerReading.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/ui/navigation/AppNavigation.kt",
+      "target": "function:shared/src/commonMain/kotlin/com/allysong/ui/navigation/AppNavigation.kt:AllySongApp",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/ui/navigation/AppNavigation.kt",
+      "target": "function:shared/src/commonMain/kotlin/com/allysong/ui/navigation/AppNavigation.kt:AllySongApp",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/ui/navigation/AppNavigation.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/ui/screens/CommunicationModeScreen.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/ui/navigation/AppNavigation.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/ui/screens/HITLScreen.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/ui/navigation/AppNavigation.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/ui/screens/MainDashboardScreen.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/ui/navigation/AppNavigation.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/ui/screens/ManualSOSScreen.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/ui/navigation/AppNavigation.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/ui/theme/AllySongTheme.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/ui/navigation/AppNavigation.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/viewmodel/AllySongViewModel.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/ui/screens/CommunicationModeScreen.kt",
+      "target": "function:shared/src/commonMain/kotlin/com/allysong/ui/screens/CommunicationModeScreen.kt:CommunicationModeScreen",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/ui/screens/CommunicationModeScreen.kt",
+      "target": "function:shared/src/commonMain/kotlin/com/allysong/ui/screens/CommunicationModeScreen.kt:CommunicationModeScreen",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/ui/screens/CommunicationModeScreen.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/MeshMessage.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/ui/screens/CommunicationModeScreen.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/PeerDevice.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/ui/screens/HITLScreen.kt",
+      "target": "function:shared/src/commonMain/kotlin/com/allysong/ui/screens/HITLScreen.kt:HITLScreen",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/ui/screens/HITLScreen.kt",
+      "target": "function:shared/src/commonMain/kotlin/com/allysong/ui/screens/HITLScreen.kt:HITLScreen",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/ui/screens/HITLScreen.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/DisasterEvent.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/ui/screens/MainDashboardScreen.kt",
+      "target": "function:shared/src/commonMain/kotlin/com/allysong/ui/screens/MainDashboardScreen.kt:MainDashboardScreen",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/ui/screens/MainDashboardScreen.kt",
+      "target": "function:shared/src/commonMain/kotlin/com/allysong/ui/screens/MainDashboardScreen.kt:MainDashboardScreen",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/ui/screens/MainDashboardScreen.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/domain/model/AccelerometerReading.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/ui/screens/ManualSOSScreen.kt",
+      "target": "function:shared/src/commonMain/kotlin/com/allysong/ui/screens/ManualSOSScreen.kt:ManualSOSScreen",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/ui/screens/ManualSOSScreen.kt",
+      "target": "function:shared/src/commonMain/kotlin/com/allysong/ui/screens/ManualSOSScreen.kt:ManualSOSScreen",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/viewmodel/AllySongViewModel.kt",
+      "target": "class:shared/src/commonMain/kotlin/com/allysong/viewmodel/AllySongViewModel.kt:AllySongViewModel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/viewmodel/AllySongViewModel.kt",
+      "target": "class:shared/src/commonMain/kotlin/com/allysong/viewmodel/AllySongViewModel.kt:AllySongUiState",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/viewmodel/AllySongViewModel.kt",
+      "target": "class:shared/src/commonMain/kotlin/com/allysong/viewmodel/AllySongViewModel.kt:ServiceCommand",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:train_seismic_model.py",
+      "target": "function:train_seismic_model.py:generate_p_wave",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:train_seismic_model.py",
+      "target": "function:train_seismic_model.py:generate_s_wave",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:train_seismic_model.py",
+      "target": "function:train_seismic_model.py:generate_human_activity",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:train_seismic_model.py",
+      "target": "function:train_seismic_model.py:generate_background",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:train_seismic_model.py",
+      "target": "function:train_seismic_model.py:build_model",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:train_seismic_model.py",
+      "target": "function:train_seismic_model.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/viewmodel/AllySongViewModel.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/domain/ai/DisasterDetectionEngine.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/viewmodel/AllySongViewModel.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/domain/ai/TyphoonDetectionEngine.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/viewmodel/AllySongViewModel.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/domain/mesh/MeshNetworkController.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/viewmodel/AllySongViewModel.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/domain/sensor/BarometerController.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/viewmodel/AllySongViewModel.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/domain/sensor/LocationController.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:shared/src/commonMain/kotlin/com/allysong/viewmodel/AllySongViewModel.kt",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/domain/sensor/SensorController.kt",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "config:shared/build.gradle.kts",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/viewmodel/AllySongViewModel.kt",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:shared/build.gradle.kts",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/ui/theme/AllySongTheme.kt",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:androidApp/build.gradle.kts",
+      "target": "config:shared/build.gradle.kts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:settings.gradle.kts",
+      "target": "config:shared/build.gradle.kts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:settings.gradle.kts",
+      "target": "config:androidApp/build.gradle.kts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:build.gradle.kts",
+      "target": "config:shared/build.gradle.kts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:build.gradle.kts",
+      "target": "config:androidApp/build.gradle.kts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:gradle.properties",
+      "target": "config:build.gradle.kts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:androidApp/src/main/AndroidManifest.xml",
+      "target": "config:androidApp/build.gradle.kts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:androidApp/src/main/res/values/themes.xml",
+      "target": "config:androidApp/src/main/AndroidManifest.xml",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:androidApp/src/main/res/xml/backup_rules.xml",
+      "target": "config:androidApp/src/main/AndroidManifest.xml",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:androidApp/src/main/res/xml/data_extraction_rules.xml",
+      "target": "config:androidApp/src/main/AndroidManifest.xml",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:android/settings.gradle",
+      "target": "config:android/app/build.gradle",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:android/build.gradle",
+      "target": "config:android/app/build.gradle",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:android/app/src/main/res/values/styles.xml",
+      "target": "config:android/app/src/main/AndroidManifest.xml",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:android/app/src/main/res/drawable/launch_background.xml",
+      "target": "config:android/app/src/main/res/values/styles.xml",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:shared/src/commonMain/kotlin/com/allysong/viewmodel/AllySongViewModel.kt",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:train_seismic_model.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "config:shared/build.gradle.kts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "config:androidApp/build.gradle.kts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:assets/models/README.txt",
+      "target": "file:train_seismic_model.py",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer:build-tooling",
+      "name": "Build & Tooling",
+      "description": "Root Gradle build scripts, wrapper, properties, and the Python TFLite seismic model training script that produces the on-device ML asset.",
+      "nodeIds": [
+        "file:gradlew",
+        "file:gradlew.bat",
+        "file:gradle/wrapper/gradle-wrapper.properties",
+        "config:build.gradle.kts",
+        "config:settings.gradle.kts",
+        "config:gradle.properties",
+        "config:shared/build.gradle.kts",
+        "file:train_seismic_model.py"
+      ]
+    },
+    {
+      "id": "layer:android-shell",
+      "name": "Android Shell (Primary)",
+      "description": "Primary Android application module wiring the KMP shared module: Application, MainActivity, foreground Service, BootReceiver, disaster overlay, manifest and resource configs.",
+      "nodeIds": [
+        "config:androidApp/build.gradle.kts",
+        "config:androidApp/src/main/AndroidManifest.xml",
+        "config:androidApp/src/main/res/values/themes.xml",
+        "config:androidApp/src/main/res/xml/backup_rules.xml",
+        "config:androidApp/src/main/res/xml/data_extraction_rules.xml",
+        "file:androidApp/src/main/java/com/allysong/AllySongApplication.kt",
+        "file:androidApp/src/main/java/com/allysong/AllySongService.kt",
+        "file:androidApp/src/main/java/com/allysong/BootReceiver.kt",
+        "file:androidApp/src/main/java/com/allysong/DisasterOverlayManager.kt",
+        "file:androidApp/src/main/java/com/allysong/MainActivity.kt"
+      ]
+    },
+    {
+      "id": "layer:legacy-prototypes",
+      "name": "Legacy Prototypes",
+      "description": "Older proof-of-concept implementations kept for reference: the standalone secondary Android shell under android/ and the original Flutter prototype under lib/.",
+      "nodeIds": [
+        "file:android/app/src/main/kotlin/com/allysong/app/MainActivity.kt",
+        "file:android/gradle/wrapper/gradle-wrapper.properties",
+        "config:android/app/build.gradle",
+        "config:android/app/src/main/AndroidManifest.xml",
+        "config:android/app/src/main/res/drawable/launch_background.xml",
+        "config:android/app/src/main/res/values/styles.xml",
+        "config:android/build.gradle",
+        "config:android/settings.gradle",
+        "file:lib/main.dart",
+        "file:lib/models/chat_message.dart",
+        "file:lib/models/sos_payload.dart",
+        "file:lib/screens/chat_screen.dart",
+        "file:lib/screens/hitl_screen.dart",
+        "file:lib/screens/home_screen.dart",
+        "file:lib/services/ai_classifier_service.dart",
+        "file:lib/services/mesh_network_service.dart",
+        "file:lib/services/sensor_service.dart"
+      ]
+    },
+    {
+      "id": "layer:domain-models",
+      "name": "Domain Models",
+      "description": "Pure Kotlin data classes representing core domain entities: sensor readings, disaster events, mesh messages, peer devices, and notifications.",
+      "nodeIds": [
+        "file:shared/src/commonMain/kotlin/com/allysong/domain/model/AccelerometerReading.kt",
+        "file:shared/src/commonMain/kotlin/com/allysong/domain/model/BarometerReading.kt",
+        "file:shared/src/commonMain/kotlin/com/allysong/domain/model/DisasterEvent.kt",
+        "file:shared/src/commonMain/kotlin/com/allysong/domain/model/LocationReading.kt",
+        "file:shared/src/commonMain/kotlin/com/allysong/domain/model/MeshMessage.kt",
+        "file:shared/src/commonMain/kotlin/com/allysong/domain/model/NotificationEvent.kt",
+        "file:shared/src/commonMain/kotlin/com/allysong/domain/model/PeerDevice.kt"
+      ]
+    },
+    {
+      "id": "layer:domain-sensors",
+      "name": "Domain — Sensors",
+      "description": "Common sensor controller interfaces (accelerometer, barometer, location) and their Android-specific implementations using platform sensor APIs.",
+      "nodeIds": [
+        "file:shared/src/commonMain/kotlin/com/allysong/domain/sensor/BarometerController.kt",
+        "file:shared/src/commonMain/kotlin/com/allysong/domain/sensor/LocationController.kt",
+        "file:shared/src/commonMain/kotlin/com/allysong/domain/sensor/SensorController.kt",
+        "file:shared/src/androidMain/kotlin/com/allysong/domain/sensor/AndroidBarometerController.kt",
+        "file:shared/src/androidMain/kotlin/com/allysong/domain/sensor/AndroidLocationController.kt",
+        "file:shared/src/androidMain/kotlin/com/allysong/domain/sensor/AndroidSensorController.kt"
+      ]
+    },
+    {
+      "id": "layer:domain-ai-detection",
+      "name": "Domain — AI Detection",
+      "description": "On-device disaster detection engines: common interfaces plus Android implementations for TFLite-backed seismic detection and heuristic typhoon detection.",
+      "nodeIds": [
+        "file:shared/src/commonMain/kotlin/com/allysong/domain/ai/DisasterDetectionEngine.kt",
+        "file:shared/src/commonMain/kotlin/com/allysong/domain/ai/TyphoonDetectionEngine.kt",
+        "file:shared/src/androidMain/kotlin/com/allysong/domain/ai/AndroidDisasterDetectionEngine.kt",
+        "file:shared/src/androidMain/kotlin/com/allysong/domain/ai/HeuristicTyphoonDetectionEngine.kt"
+      ]
+    },
+    {
+      "id": "layer:domain-mesh-crypto",
+      "name": "Domain — Mesh & Crypto",
+      "description": "Mesh networking abstractions with a Nearby Connections-backed Android implementation, plus AES-GCM payload encryption for secure peer-to-peer messaging.",
+      "nodeIds": [
+        "file:shared/src/commonMain/kotlin/com/allysong/domain/mesh/MeshNetworkController.kt",
+        "file:shared/src/androidMain/kotlin/com/allysong/domain/mesh/AndroidMeshController.kt",
+        "file:shared/src/commonMain/kotlin/com/allysong/domain/crypto/PayloadEncryptor.kt",
+        "file:shared/src/androidMain/kotlin/com/allysong/domain/crypto/AesGcmPayloadEncryptor.kt"
+      ]
+    },
+    {
+      "id": "layer:platform-services",
+      "name": "Platform Services",
+      "description": "Cross-cutting platform glue: Android service locator that wires domain implementations together, and SharedPreferences-backed user/app preferences persistence.",
+      "nodeIds": [
+        "file:shared/src/androidMain/kotlin/com/allysong/di/AndroidServiceLocator.kt",
+        "file:shared/src/androidMain/kotlin/com/allysong/persistence/AllySongPreferences.kt"
+      ]
+    },
+    {
+      "id": "layer:presentation",
+      "name": "Presentation (Compose UI & ViewModel)",
+      "description": "Jetpack Compose Multiplatform UI — screens (dashboard, HITL, manual SOS, communication mode), navigation, theme, shared components — plus the AllySongViewModel coordinating state.",
+      "nodeIds": [
+        "file:shared/src/commonMain/kotlin/com/allysong/ui/components/PlatformImage.kt",
+        "file:shared/src/androidMain/kotlin/com/allysong/ui/components/PlatformImage.kt",
+        "file:shared/src/commonMain/kotlin/com/allysong/ui/navigation/AppNavigation.kt",
+        "file:shared/src/commonMain/kotlin/com/allysong/ui/screens/CommunicationModeScreen.kt",
+        "file:shared/src/commonMain/kotlin/com/allysong/ui/screens/HITLScreen.kt",
+        "file:shared/src/commonMain/kotlin/com/allysong/ui/screens/MainDashboardScreen.kt",
+        "file:shared/src/commonMain/kotlin/com/allysong/ui/screens/ManualSOSScreen.kt",
+        "file:shared/src/commonMain/kotlin/com/allysong/ui/theme/AllySongTheme.kt",
+        "file:shared/src/commonMain/kotlin/com/allysong/viewmodel/AllySongViewModel.kt"
+      ]
+    },
+    {
+      "id": "layer:documentation",
+      "name": "Documentation",
+      "description": "Project-level documentation including the top-level README and the bundled ML model assets readme.",
+      "nodeIds": [
+        "document:README.md",
+        "document:assets/models/README.txt"
+      ]
+    }
+  ],
+  "tour": [
+    {
+      "order": 1,
+      "title": "Project Overview",
+      "description": "Start here. The README frames AllySong as an offline, peer-to-peer disaster-response prototype that fuses on-device ML with BLE mesh networking. It also documents the Kotlin Multiplatform layout (:androidApp shell + :shared module with commonMain/androidMain) and the end-to-end pipeline (Sensors → Detection → HITL → Mesh) — the same narrative this tour will trace through real code.",
+      "nodeIds": [
+        "document:README.md"
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Android Entry Point & App Shell",
+      "description": "MainActivity is the single-Activity Compose host: it requests BLE/location/notification/overlay permissions, retrieves the shared ViewModel, and mounts the Compose navigation graph. AllySongApplication wires up the AndroidServiceLocator at process start and persists monitoring toggles. Together they bridge the Android lifecycle to the KMP shared module that drives the rest of the app.",
+      "nodeIds": [
+        "file:androidApp/src/main/java/com/allysong/MainActivity.kt",
+        "file:androidApp/src/main/java/com/allysong/AllySongApplication.kt",
+        "config:androidApp/src/main/AndroidManifest.xml"
+      ],
+      "languageLesson": "Android single-Activity + Jetpack Compose: a single Activity hosts a NavHost so navigation is declarative state, not Activity transactions. The Application class is the right place for process-scoped DI because it is constructed once before any component."
+    },
+    {
+      "order": 3,
+      "title": "Background Survival: Foreground Service & Boot",
+      "description": "Disaster monitoring must survive when the screen is off. AllySongService is a foreground Service that keeps sensors, mesh, and AI alive and emits notification events for alerts. BootReceiver auto-restarts that service after device reboot when monitoring was previously enabled (state read via AllySongPreferences). DisasterOverlayManager renders a system-overlay 'chat-head' alert so warnings reach the user even outside the app.",
+      "nodeIds": [
+        "file:androidApp/src/main/java/com/allysong/AllySongService.kt",
+        "file:androidApp/src/main/java/com/allysong/BootReceiver.kt",
+        "file:androidApp/src/main/java/com/allysong/DisasterOverlayManager.kt",
+        "file:shared/src/androidMain/kotlin/com/allysong/persistence/AllySongPreferences.kt"
+      ],
+      "languageLesson": "Android foreground services require a persistent notification and a declared `foregroundServiceType`. SYSTEM_ALERT_WINDOW (overlay) is a runtime-granted special permission — DisasterOverlayManager must check Settings.canDrawOverlays before showing the chat-head."
+    },
+    {
+      "order": 4,
+      "title": "Dependency Injection: AndroidServiceLocator",
+      "description": "AndroidServiceLocator is the composition root for the Android target. It instantiates each platform implementation (sensors, mesh, detection, crypto) and exposes them to the shared ViewModel — the single seam where commonMain interfaces meet androidMain implementations. Reading this file gives you a one-page index of every concrete component the rest of the tour will visit.",
+      "nodeIds": [
+        "file:shared/src/androidMain/kotlin/com/allysong/di/AndroidServiceLocator.kt"
+      ],
+      "languageLesson": "KMP `expect`/`actual` and manual service locators are common in Compose Multiplatform projects that avoid heavyweight DI frameworks: commonMain declares interfaces, each platform's actual code wires them, and the shared ViewModel stays platform-agnostic."
+    },
+    {
+      "order": 5,
+      "title": "Domain Models — The Shared Vocabulary",
+      "description": "Every layer (sensors, AI, mesh, UI) speaks in these immutable data classes from commonMain. AccelerometerReading and BarometerReading are the raw sensor inputs; DisasterEvent is the high-fan-in product of detection that flows into HITL and mesh broadcast; MeshMessage is the wire format between peers; PeerDevice / NotificationEvent / LocationReading round out the shared types. DisasterEvent in particular is referenced by six other files — it is the central currency of the pipeline.",
+      "nodeIds": [
+        "file:shared/src/commonMain/kotlin/com/allysong/domain/model/AccelerometerReading.kt",
+        "file:shared/src/commonMain/kotlin/com/allysong/domain/model/BarometerReading.kt",
+        "file:shared/src/commonMain/kotlin/com/allysong/domain/model/LocationReading.kt",
+        "file:shared/src/commonMain/kotlin/com/allysong/domain/model/DisasterEvent.kt",
+        "file:shared/src/commonMain/kotlin/com/allysong/domain/model/MeshMessage.kt",
+        "file:shared/src/commonMain/kotlin/com/allysong/domain/model/PeerDevice.kt",
+        "file:shared/src/commonMain/kotlin/com/allysong/domain/model/NotificationEvent.kt"
+      ],
+      "languageLesson": "Kotlin `data class` gives you value semantics, structural equality, and `copy()` for free — ideal for sensor readings and events that flow through Flows and StateFlows where identity-based equality would cause spurious recompositions."
+    },
+    {
+      "order": 6,
+      "title": "Sensor Pipeline (Step 1 of detection): Interfaces + Android Impls",
+      "description": "Building on the domain models from Step 5, the commonMain controller interfaces (SensorController, BarometerController, LocationController) define the abstract sensor contract: each exposes a Flow of readings the detection layer can window over. The Android implementations adapt SensorManager / FusedLocationProvider into Kotlin Flows via callbackFlow, completing the first stage of the pipeline described in the README.",
+      "nodeIds": [
+        "file:shared/src/commonMain/kotlin/com/allysong/domain/sensor/SensorController.kt",
+        "file:shared/src/commonMain/kotlin/com/allysong/domain/sensor/BarometerController.kt",
+        "file:shared/src/commonMain/kotlin/com/allysong/domain/sensor/LocationController.kt",
+        "file:shared/src/androidMain/kotlin/com/allysong/domain/sensor/AndroidSensorController.kt",
+        "file:shared/src/androidMain/kotlin/com/allysong/domain/sensor/AndroidBarometerController.kt",
+        "file:shared/src/androidMain/kotlin/com/allysong/domain/sensor/AndroidLocationController.kt"
+      ],
+      "languageLesson": "`callbackFlow { ... awaitClose { ... } }` is the canonical Kotlin pattern for adapting Android callback APIs (SensorEventListener, LocationCallback) to cold Flows — `awaitClose` guarantees the listener is unregistered when the collector cancels, preventing leaks."
+    },
+    {
+      "order": 7,
+      "title": "Edge AI Detection (Step 2 of pipeline)",
+      "description": "Sensor flows feed into the detection engines. DisasterDetectionEngine and TyphoonDetectionEngine are the commonMain interfaces; the Android implementations realize them with very different techniques. AndroidDisasterDetectionEngine combines a TensorFlow Lite model with the classic STA/LTA seismic heuristic over a sliding window. HeuristicTyphoonDetectionEngine fuses linear-regression pressure trends with PAGASA thresholds. The output is the DisasterEvent introduced in Step 5.",
+      "nodeIds": [
+        "file:shared/src/commonMain/kotlin/com/allysong/domain/ai/DisasterDetectionEngine.kt",
+        "file:shared/src/commonMain/kotlin/com/allysong/domain/ai/TyphoonDetectionEngine.kt",
+        "file:shared/src/androidMain/kotlin/com/allysong/domain/ai/AndroidDisasterDetectionEngine.kt",
+        "file:shared/src/androidMain/kotlin/com/allysong/domain/ai/HeuristicTyphoonDetectionEngine.kt"
+      ],
+      "languageLesson": "TensorFlow Lite on Android: load the .tflite model via `Interpreter(MappedByteBuffer)`, allocate input/output tensors once, and run inference on a worker thread. Combining a learned model with a hand-coded heuristic (STA/LTA) is a defense-in-depth pattern — the heuristic provides a known false-positive ceiling while the model improves recall."
+    },
+    {
+      "order": 8,
+      "title": "The TFLite Model & Its Python Trainer",
+      "description": "The .tflite consumed by Step 7 is not magic — it is produced offline by train_seismic_model.py. The asset README documents how the trained model file is dropped into assets/models/ for the app to load. Walking from training script to runtime model closes the ML loop the README promises.",
+      "nodeIds": [
+        "file:train_seismic_model.py",
+        "document:assets/models/README.txt"
+      ],
+      "languageLesson": "Edge-ML workflow: train in Python with TensorFlow/Keras, convert with `TFLiteConverter.from_keras_model(...).convert()`, and ship the resulting flatbuffer as an Android asset. Quantization (post-training int8) typically shrinks the model 4× and speeds inference on mobile CPUs at a small accuracy cost."
+    },
+    {
+      "order": 9,
+      "title": "Mesh Networking (Step 3 of pipeline)",
+      "description": "Once a DisasterEvent is raised, it must propagate without infrastructure. MeshNetworkController is the commonMain abstraction over a peer-to-peer mesh; AndroidMeshController implements it on Google's Nearby Connections API (BLE + Wi-Fi Direct), advertising/discovering peers and exchanging MeshMessage payloads. This is the 'decentralized' half of the project's name.",
+      "nodeIds": [
+        "file:shared/src/commonMain/kotlin/com/allysong/domain/mesh/MeshNetworkController.kt",
+        "file:shared/src/androidMain/kotlin/com/allysong/domain/mesh/AndroidMeshController.kt",
+        "file:shared/src/commonMain/kotlin/com/allysong/domain/model/MeshMessage.kt"
+      ],
+      "languageLesson": "Google Nearby Connections offers `P2P_CLUSTER` strategy for many-to-many mesh-style topologies. Devices both advertise and discover simultaneously; messages are exchanged as `Payload` objects (BYTES, FILE, or STREAM). There is no inherent encryption at the message layer — that is the application's responsibility (see Step 10)."
+    },
+    {
+      "order": 10,
+      "title": "Payload Encryption: AES-256-GCM",
+      "description": "Mesh transport is untrusted, so every MeshMessage payload from Step 9 is sealed before broadcast. PayloadEncryptor (commonMain) declares the seal/open contract; AesGcmPayloadEncryptor (androidMain) implements it with AES-256 in GCM mode via the JCA provider. GCM gives both confidentiality and authentication in one pass, so peers can reject tampered alerts.",
+      "nodeIds": [
+        "file:shared/src/commonMain/kotlin/com/allysong/domain/crypto/PayloadEncryptor.kt",
+        "file:shared/src/androidMain/kotlin/com/allysong/domain/crypto/AesGcmPayloadEncryptor.kt"
+      ],
+      "languageLesson": "AES-GCM critical rules: the 96-bit IV/nonce must NEVER be reused with the same key (a single reuse breaks confidentiality and authenticity). Generate a fresh random nonce per encryption and prepend it to the ciphertext so the receiver can split (nonce ‖ ciphertext+tag) before calling `Cipher.doFinal`."
+    },
+    {
+      "order": 11,
+      "title": "ViewModel: The State Machine That Glues It All Together",
+      "description": "AllySongViewModel is the orchestrator: it consumes sensor flows, invokes detection engines, hands DisasterEvents to mesh broadcast, and exposes a StateFlow that drives navigation between MainDashboard / HITL / Communication / ManualSOS. Every component you have visited so far is reachable from this one file — it is the runtime spine of the pipeline the README describes.",
+      "nodeIds": [
+        "file:shared/src/commonMain/kotlin/com/allysong/viewmodel/AllySongViewModel.kt"
+      ],
+      "languageLesson": "`StateFlow<UiState>` + `viewModelScope` is the idiomatic Kotlin way to model UI as a single immutable state value updated by suspendable reducers. `combine(...)` lets you merge multiple sensor flows into derived state without manual subscription bookkeeping."
+    },
+    {
+      "order": 12,
+      "title": "Compose UI: Dashboard, HITL, Communication, SOS",
+      "description": "Finally, the screens render the ViewModel state. AppNavigation routes between MainDashboardScreen (live sensor + status), HITLScreen (human-in-the-loop confirmation of a detected event before broadcast), CommunicationModeScreen (peer chat over the mesh), and ManualSOSScreen (one-tap distress broadcast). This closes the loop opened by the README: sensors detect, the human confirms, peers receive.",
+      "nodeIds": [
+        "file:shared/src/commonMain/kotlin/com/allysong/ui/navigation/AppNavigation.kt",
+        "file:shared/src/commonMain/kotlin/com/allysong/ui/screens/MainDashboardScreen.kt",
+        "file:shared/src/commonMain/kotlin/com/allysong/ui/screens/HITLScreen.kt",
+        "file:shared/src/commonMain/kotlin/com/allysong/ui/screens/CommunicationModeScreen.kt",
+        "file:shared/src/commonMain/kotlin/com/allysong/ui/screens/ManualSOSScreen.kt",
+        "file:shared/src/commonMain/kotlin/com/allysong/ui/theme/AllySongTheme.kt"
+      ],
+      "languageLesson": "Jetpack Compose 'state hoisting': screens are stateless `@Composable` functions that take the ViewModel's StateFlow value (via `collectAsState()`) and emit events upward as lambdas. This keeps screens trivially previewable and unit-testable without the Android framework."
+    }
+  ]
+}
